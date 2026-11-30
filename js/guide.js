@@ -342,6 +342,63 @@ window.createDEC15Guide = function ({ esc, icon, days, toast }) {
       <div class="gd-table-wrap"><table class="gd-table gd-c30t"><thead><tr><th>Group</th><th>Topic · country</th><th>Members</th><th>Opening Remarks</th><th>Seminar</th></tr></thead>
       <tbody>${SG.map(g => `<tr class="${me && me.g === g.g ? 'is-mine' : ''}" style="--gc:${g.color}"><td><span class="gd-c30-n">${g.g}</span></td><td><b>${esc(g.topic)}</b><small>${GLOBE}${esc(g.country)}</small></td><td>${esc(g.members.join(', '))}</td><td><b>${esc(whenOf(g.opening))}</b><small>Week ${g.opening}</small></td><td><b>${esc(whenOf(g.seminar))}</b><small>Week ${g.seminar}</small></td></tr>`).join('')}</tbody></table></div></div>`;
   }
+  /* ───────── score calculator (Assessments → Your score) ─────────
+     Each part in G.weights can carry [name, % of the final score, max, unit]. A student types a result; it is worth
+     result / max × % (e.g. 24 of 30 in Week 5 listening = 24 / 30 × 9 = 7.2%). Saved on this device only. */
+  const CALC_ON = () => (G.weights || []).some(w => w.parts.some(p => p[2]));
+  const num = x => Math.round(x * 10) / 10;
+  const pctTxt = x => `${num(x)}%`;
+  function calcRead() {   // { key: number } from what is saved; blank = not done yet
+    const saved = store.get('calc') || {}, out = {};
+    G.weights.forEach((w, wi) => w.parts.forEach((p, pi) => { const k = `${wi}-${pi}`, v = saved[k];
+      if (v !== '' && v != null && isFinite(v) && +v >= 0 && +v <= p[2]) out[k] = +v; }));
+    return out;
+  }
+  function calcSums(vals) {
+    let got = 0, done = 0;
+    const skills = G.weights.map((w, wi) => { let g = 0, d = 0;
+      w.parts.forEach((p, pi) => { const v = vals[`${wi}-${pi}`]; if (v == null) return; g += v / p[2] * p[1]; d += p[1]; });
+      got += g; done += d; return { got: g, done: d }; });
+    return { skills, got, done, total: G.weights.reduce((t, w) => t + w.total, 0) };
+  }
+  function calcHTML() {
+    if (!CALC_ON()) return '';
+    const saved = store.get('calc') || {};
+    setTimeout(calcUpdate);   // fill in the numbers once the page is on screen
+    return `<div class="gx-card gx-calc" data-gd-calc-root>
+      <div class="gx-calc-head"><div><span class="eyebrow">Score calculator</span><h3>Work out your score</h3>
+        <p>Type your result for each assessment you have done. Leave the others empty. It is saved on this device only.</p></div>
+        <button type="button" class="btn-quiet btn-sm" data-gd-calc-clear>${icon('undo')}Clear</button></div>
+      <div class="gx-calc-grid">${G.weights.map((w, wi) => `<section class="gx-calc-skill" style="--ec:${w.color}">
+        <header><i aria-hidden="true"></i><b>${esc(w.skill)}</b><span data-gd-calc-skill="${wi}"></span></header>
+        ${w.parts.map((p, pi) => { const k = `${wi}-${pi}`, v = saved[k] ?? '';
+          return `<label class="gx-calc-row"><span class="gx-calc-name">${esc(p[0])}<small>${p[3] === '%' ? 'your score in %' : `out of ${p[2]} ${esc(p[3] || '')}`} · worth ${p[1]}%</small></span>
+            <span class="gx-calc-in"><input type="number" inputmode="decimal" min="0" max="${p[2]}" step="${p[3] === 'correct answers' ? 1 : 0.5}" value="${esc(String(v))}" data-gd-calc="${k}" aria-label="${esc(p[0])}: ${p[3] === '%' ? 'your score in per cent' : `your result out of ${p[2]}`}" placeholder="–"><em>${p[3] === '%' ? '%' : `/ ${p[2]}`}</em></span>
+            <span class="gx-calc-out" data-gd-calc-out="${k}" aria-live="polite"></span></label>`; }).join('')}
+      </section>`).join('')}</div>
+      <div class="gx-calc-total" aria-live="polite" data-gd-calc-total></div>
+    </div>`;
+  }
+  function calcUpdate() {   // refresh the numbers without re-drawing the page (keeps the cursor in the box)
+    const root = document.querySelector('[data-gd-calc-root]'); if (!root) return;
+    const vals = calcRead(), sum = calcSums(vals), saved = store.get('calc') || {};
+    G.weights.forEach((w, wi) => {
+      w.parts.forEach((p, pi) => { const k = `${wi}-${pi}`, el = root.querySelector(`[data-gd-calc-out="${k}"]`), raw = saved[k];
+        if (!el) return;
+        const bad = raw !== '' && raw != null && vals[k] == null;
+        el.className = 'gx-calc-out' + (bad ? ' is-bad' : vals[k] != null ? ' is-on' : '');
+        el.innerHTML = bad ? `0–${p[2]} only` : vals[k] != null ? `<b>${pctTxt(vals[k] / p[2] * p[1])}</b><small>of ${p[1]}%</small>` : `<small>of ${p[1]}%</small>`; });
+      const s = sum.skills[wi], el = root.querySelector(`[data-gd-calc-skill="${wi}"]`);
+      if (el) el.innerHTML = s.done ? `<b>${pctTxt(s.got)}</b> of ${w.total}%` : `– of ${w.total}%`; });
+    const tot = root.querySelector('[data-gd-calc-total]');
+    if (tot) tot.innerHTML = !sum.done ? `<p class="gx-calc-empty">${icon('bulb')}<span>Start with your Week 5 results: type how many listening and reading questions you got right (out of 30) and your writing mark (out of 80).</span></p>`
+      : `<div class="gx-calc-big"><span class="eyebrow">Your score so far</span><b>${pctTxt(sum.got)}</b><small>out of the ${pctTxt(sum.done)} you have done${sum.done < sum.total ? ` · ${pctTxt(sum.total - sum.done)} still to come` : ''}</small>
+          <div class="gx-calc-bar" role="img" aria-label="${pctTxt(sum.got)} of ${pctTxt(sum.total)}">${G.weights.map((w, wi) => `<span style="--w:${sum.skills[wi].got / sum.total};--ec:${w.color}"></span>`).join('')}</div></div>
+        ${sum.done < sum.total ? `<div class="gx-calc-big is-proj"><span class="eyebrow">If you keep this level</span><b>${pctTxt(sum.got / sum.done * 100)}</b><small>your final score, if you do as well in the assessments still to come</small></div>`
+          : `<div class="gx-calc-big is-proj"><span class="eyebrow">Final score</span><b>${pctTxt(sum.got)}</b><small>all assessments entered</small></div>`}`;
+  }
+  document.addEventListener('input', e => { const k = e.target?.dataset?.gdCalc; if (k == null) return;
+    const all = store.get('calc') || {}; all[k] = e.target.value; store.set('calc', all); calcUpdate(); });
   function assessmentsHTML() {
     const tick = store.get('ready') || {}, n = READY.filter(([k]) => tick[k]).length;
     const total = G.weights.reduce((t, w) => t + w.total, 0);
@@ -357,6 +414,7 @@ window.createDEC15Guide = function ({ esc, icon, days, toast }) {
         <div class="gx-skills">${G.weights.map(w => `<div class="gx-skill" style="--ec:${w.color}"><span class="gx-skill-h"><i aria-hidden="true"></i><b>${esc(w.skill)}</b><em>${w.total}%</em></span>
           <ul>${w.parts.map(([p, v]) => `<li><span>${esc(p)}</span><b>${v}%</b><i style="--p:${v / w.total}" aria-hidden="true"></i></li>`).join('')}</ul></div>`).join('')}</div>
       </div>
+      ${calcHTML()}
     </section>
     <section id="gd-s-year"><div class="gx-sec-head"><h2 class="gd-h2">When are my assessments?</h2><p>Ten weeks · the next one is marked</p></div>
       <div class="gx-card gx-when">${stripHTML()}
@@ -418,6 +476,7 @@ window.createDEC15Guide = function ({ esc, icon, days, toast }) {
     if (d.gdSemShow) { showSem(d.gdSemShow); return true; }
     if (d.gdSemGo != null) { store.set('semOpen', true); return false; }
     if (d.gdIcs != null) { downloadICS(); return true; }
+    if (d.gdCalcClear != null) { store.set('calc', {}); document.querySelectorAll('[data-gd-calc]').forEach(i => { i.value = ''; }); calcUpdate(); return true; }
     if (d.gdMeClear != null) { store.set('semGroup', null); store.set('semName', ''); rerender(); return true; }
     return false;
   }

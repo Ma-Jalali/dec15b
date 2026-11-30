@@ -149,11 +149,14 @@ window.DEC15_GUIDE = {
   ],
 
   /* ───────── Assessments ───────── */
+  /* parts: [name, % of the final score, max (what a student types in the score calculator), unit]
+     Listening and reading: 30 questions (30 correct = the full %). Writing: out of 80 (80 = the full %).
+     Speaking: typed as a percentage until we know each task's scale. */
   weights: [
-    { skill: 'Listening', total: 20, parts: [['Week 5 listening', 9], ['Week 9 listening', 11]], color: '#4f68b8' },
-    { skill: 'Reading', total: 20, parts: [['Week 5 reading', 9], ['Week 9 reading', 11]], color: '#2f9a63' },
-    { skill: 'Writing', total: 30, parts: [['Week 5 integrated writing', 13.5], ['Week 9 integrated writing', 16.5]], color: '#d9902a' },
-    { skill: 'Speaking', total: 30, parts: [['Seminar + Portfolio', 3], ['Week 7 Interactive Presentation', 12], ['Week 10 Interactive Discussion', 15]], color: '#e64626' }
+    { skill: 'Listening', total: 20, parts: [['Week 5 listening', 9, 30, 'correct answers'], ['Week 9 listening', 11, 30, 'correct answers']], color: '#4f68b8' },
+    { skill: 'Reading', total: 20, parts: [['Week 5 reading', 9, 30, 'correct answers'], ['Week 9 reading', 11, 30, 'correct answers']], color: '#2f9a63' },
+    { skill: 'Writing', total: 30, parts: [['Week 5 integrated writing', 13.5, 80, 'marks'], ['Week 9 integrated writing', 16.5, 80, 'marks']], color: '#d9902a' },
+    { skill: 'Speaking', total: 30, parts: [['Seminar + Portfolio', 3, 100, '%'], ['Week 7 Interactive Presentation', 12, 100, '%'], ['Week 10 Interactive Discussion', 15, 100, '%']], color: '#e64626' }
   ],
   timeline: [
     { week: 1, title: 'Diagnostic', kind: 'check', text: 'Listening, reading and writing — shows your starting point.' },
