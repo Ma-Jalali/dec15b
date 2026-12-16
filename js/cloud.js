@@ -27,12 +27,12 @@ window.createDEC15Cloud = function ({ cfg, lessonId, getState, applyState, onCha
   const cloudCopy = s => { const { teacher, ...rest } = s; return rest; };
 
   async function loadProfile() {
-    const { data } = await client.from('profiles').select('full_name, student_id, role, avatar_url').eq('id', user.id).maybeSingle();
+    const { data } = await client.from('profiles').select('full_name, student_id, role, avatar_url, course').eq('id', user.id).maybeSingle();
     if (data) { profile = data; await claimTeacher(); return; }
     // First sign-in: create the student's profile from the details given at sign-up.
     const fresh = { id: user.id, full_name: user.user_metadata?.full_name || '', student_id: user.user_metadata?.student_id || '' };
     await client.from('profiles').insert({ ...fresh, course: window.DEC15_CLASS.id });   // the course whose page they signed up on
-    profile = { ...fresh, role: 'student' }; await claimTeacher();
+    profile = { ...fresh, role: 'student', course: window.DEC15_CLASS.id }; await claimTeacher();
   }
   /* Teachers are listed by email in the database. The role is given only after the person proves they own
      the inbox (they opened an email link), so nobody can become a teacher by typing a teacher's address. */

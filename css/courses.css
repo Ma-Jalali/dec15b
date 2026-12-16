@@ -268,3 +268,17 @@ button.wall-bar:focus-visible { outline: 2px solid var(--talk); outline-offset: 
 [data-course="dec10"] .side-ring circle + circle { stroke: #e64626; filter: drop-shadow(0 0 3px rgba(230, 70, 38, .45)); }
 [data-course="dec10"] .side-ring.is-done circle + circle { stroke: #2f9a63; }
 @media (prefers-reduced-motion: reduce) { [data-course="dec10"] .sc-weeks i.is-now { animation: none; } }
+
+/* One-day guest class (guest.html → body.is-guest): today's lesson only. js/app.js hides these too. */
+.is-guest #weekbar, .is-guest #side-home, .is-guest #side-pebble, .is-guest #side-copy, .is-guest #side-pick, .is-guest #side-print,
+.is-guest #side-calendar, .is-guest #side-assess, .is-guest #side-lab, .is-guest #side-downloads { display: none !important; }
+
+/* Class guard: an account of another class opened this page (js/app.js classGuard) */
+.class-guard { position: fixed; inset: 0; z-index: 400; display: grid; place-items: center; padding: 24px; background: rgba(20, 41, 58, .78); backdrop-filter: blur(6px); }
+.cg-box { width: min(460px, 100%); padding: 30px 28px 26px; border-radius: 22px; background: #fffdf8; box-shadow: 0 30px 70px -20px rgba(0, 0, 0, .5); text-align: center; }
+.cg-ico { display: inline-grid; place-items: center; width: 56px; height: 56px; margin-bottom: 10px; border-radius: 18px; background: #fdeee9; color: #c4562f; }
+.cg-ico svg { width: 26px; height: 26px; }
+.cg-box h2 { margin: 0 0 8px; font-size: 1.3rem; }
+.cg-box p { margin: 0 0 18px; color: var(--ink-2, #4a5866); }
+.cg-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center; }
+body.class-blocked { overflow: hidden; }

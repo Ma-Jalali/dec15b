@@ -34,7 +34,8 @@ const artSrc = name => /[/.]/.test(name) ? name : `assets/art/stage-${name}.svg`
 const LAB = course.lab || null;
 const DL = course.downloads?.length ? course.downloads : null;
 const PR = course.printables?.length ? course.printables : null;   // DEC10 photocopiables (teacher only, see course.js)
-const PICK = course.id === 'dec10' && window.DEC15Picker;   // side panel → Name wheel (#/picker), DEC10 only   // side panel → Downloads (#/downloads) and the 'download' lesson block
+const GUEST = course.guest || null;   // one-day guest class (guest.html, guest/lessons/course.js): today's lesson only
+const PICK = !GUEST && course.id === 'dec10' && window.DEC15Picker;   // side panel → Name wheel (#/picker), DEC10 only   // side panel → Downloads (#/downloads) and the 'download' lesson block
 const labOf = id => { for (const st of LAB?.strands || []) { const i = st.lessons.findIndex(l => l.id === id); if (i >= 0) return { st, n: i + 1, l: st.lessons[i] }; } return null; };
 const labHere = labOf(lesson.id);
 const whereLong = (sep = ' · ') => labHere ? `Language Lab · ${labHere.st.short} ${labHere.n}` : `Week ${lesson.week}${sep}Day ${lesson.day}`;
@@ -159,6 +160,9 @@ if (LAB) { const el = document.getElementById('side-lab'); if (el) el.hidden = f
 if (DL) { const el = document.getElementById('side-downloads'); if (el) el.hidden = false; }
 if (PR) { const el = document.getElementById('side-print'); if (el) el.hidden = false; }   // shown by CSS only for teacher accounts (body.is-teacher)
 if (PICK) { const el = document.getElementById('side-pick'); if (el) el.hidden = false; }
+/* Guest class: only today's lesson and the class around it (chats, class board, shared work, readings, My workspace) —
+   no course map, week strip, other weeks or outside links. CSS (css/courses.css) keeps them hidden too. */
+if (GUEST) { document.body.classList.add('is-guest'); ['side-home', 'side-pebble', 'side-copy', 'side-pick', 'side-print'].forEach(id => { const el = document.getElementById(id); if (el) el.hidden = true; }); }
 const kit = window.createDEC10Kit ? window.createDEC10Kit({ getState: () => state, save, rerender: () => rerender(), esc, strip, icon, toast, findBlock, confetti: el => play?.confetti(el) }) : null;
 /* feedback forms, stance scale, quiz board and "Share with classmates" (js/forms.js) */
 /* Chats: the WhatsApp-style page for the class (js/chats.js) */
@@ -1577,6 +1581,7 @@ const routes = ['overview', 'sources', 'extra', 'notebook', ...lesson.sections.m
 const pageNames = { overview: 'Overview', sources: 'Readings', extra: 'Extra activities', notebook: 'Notebook' };
 function parseRoute() {
   const h = location.hash.slice(1);
+  if (GUEST && (!h || h === '/' || h === '/home')) { history.replaceState(null, '', L('overview')); return { page: 'overview' }; }   // guests: the course map is today's lesson
   if (!h || h === '/' || h === '/home') return { home: true };
   if (h === '/planner' || h.startsWith('/planner/') || h === '/workspace') return { page: 'planner' };   // My workspace
   if (h === '/board') return { page: 'board' };
@@ -1585,7 +1590,7 @@ function parseRoute() {
   if (guide && (h === '/calendar' || h === '/assessments')) return { page: h.slice(1) };
   if (LAB && h === '/lab') return { page: 'lab' };
   if (DL && h === '/downloads') return { page: 'downloads' };
-  if (PR && h === '/print') return { page: 'print' };
+  if (PR && !GUEST && h === '/print') return { page: 'print' };
   if (PICK && h === '/picker') return { page: 'picker' };
   if (routes.includes(h)) { history.replaceState(null, '', L(h)); return { page: h }; } // old links such as #ai
   const m = h.match(/^\/([\w-]+)(?:\/([\w-]+))?/);
@@ -2288,10 +2293,31 @@ if (course.sideColours?.length) {
 }
 window.addEventListener('hashchange', () => { render(); window.scrollTo(0, 0); $('#main').focus({ preventScroll: true }); });
 render(); save(false);
+/* Class guard. A student belongs to the class of the page they first signed in on. A guest account must not open the
+   DEC10 class (its class list, chats and walls), and a DEC10 student does not belong in the guest class: each is shown
+   a card with a link to their own page instead. Teachers can open every class. Only guest classes are checked, so
+   DEC15/DEC10 accounts that were never moved keep working exactly as before. */
+const isGuestClass = c => /guest/.test(String(c || ''));
+function classGuard(info) {
+  const p = info.profile, mine = p?.course;
+  const blocked = !!(info.user && p && mine && p.role !== 'teacher' && mine !== CLS.id && (GUEST || isGuestClass(mine)));
+  document.body.classList.toggle('class-blocked', blocked);
+  let card = document.getElementById('class-guard');
+  if (!blocked) { card?.remove(); return false; }
+  const go = GUEST ? GUEST.others : 'guest.html';
+  if (!card) { card = document.createElement('div'); card.id = 'class-guard'; card.className = 'class-guard'; card.setAttribute('role', 'dialog'); card.setAttribute('aria-modal', 'true'); card.setAttribute('aria-labelledby', 'cg-title'); document.body.append(card); }
+  card.innerHTML = `<div class="cg-box"><span class="cg-ico" aria-hidden="true">${icon('lock')}</span>
+    <h2 id="cg-title">${GUEST ? 'This page is for today’s guest class' : 'Your account is for the guest class'}</h2>
+    <p>${GUEST ? `You are signed in as <b>${esc(p.full_name || info.user.email || '')}</b>, who belongs to another class. Please open your own course page.` : `You are signed in as <b>${esc(p.full_name || info.user.email || '')}</b>. Your account belongs to today’s guest class, so please use the guest class page.`}</p>
+    <div class="cg-actions"><a class="btn" href="${esc(go)}">${icon('arrow')}${GUEST ? 'Open my course' : 'Open the guest class'}</a><button type="button" class="btn-quiet" data-cg-out>Sign out</button></div></div>`;
+  card.querySelector('[data-cg-out]').onclick = () => cloud?.signOut?.();
+  return true;
+}
 cloud = window.createDEC15Cloud({
   cfg, lessonId: lesson.id, getState: () => state,
   applyState: next => { state = { ...state, ...next, teacher: state.teacher }; save(false); rerender(); },
   onChange: info => { const was = cloudInfo.user?.id; cloudInfo = info; paintStatus();
+    if (classGuard(info)) return;   // an account of another class: show where to go, connect no class features
     if (info.user?.id !== was) window.DEC15Planner?.onAuth?.(info);
     if (info.recovery && info.user && !accountDialog.recoveryShown) { accountDialog.recoveryShown = true; setTimeout(() => accountDialog('newpw'), 300); }
     if (wall && info.user?.id !== was) { wall.connect(); rerender(); }
