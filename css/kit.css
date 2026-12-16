@@ -276,30 +276,3 @@
 @keyframes dtOn { from { transform: scale(.3); } 60% { transform: scale(1.4); } }
 @media (prefers-reduced-motion: reduce) { .dt-chip.is-on i { animation: none; } }
 
-/* ───────── online: online-class banner (v9.16) ───────── */
-.kit.onlinecard { --zc: #2d6cdf; --zb: #eef4ff; display: grid; grid-template-columns: minmax(150px, 190px) 1fr; gap: 0; margin: 18px 0 22px; border-radius: 18px; overflow: hidden; background: #fff; border: 1px solid color-mix(in srgb, var(--zc) 22%, #fff); box-shadow: 0 14px 30px -22px color-mix(in srgb, var(--zc) 70%, #000), 0 1px 0 rgba(255,255,255,.8) inset; font-family: var(--sans); }
-.kit.onlinecard.zm-group { --zc: #7a4a8c; --zb: #f6eff9; }
-.kit.onlinecard.zm-post { --zc: #2b776e; --zb: #ecf7f4; }
-.kit.onlinecard.zm-vote { --zc: #c26412; --zb: #fff4e6; }
-.kit.onlinecard.zm-solo { --zc: #3d505e; --zb: #f1f4f6; }
-.kit.onlinecard.zm-watch { --zc: #3a58a0; --zb: #eef2fa; }
-.zm-badge { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 16px 16px 14px; color: #fff; background: radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--zc) 70%, #fff) 0%, var(--zc) 55%, color-mix(in srgb, var(--zc) 75%, #000) 100%); }
-.zm-badge::after { content: ''; position: absolute; right: -40px; bottom: -40px; width: 110px; height: 110px; border-radius: 50%; background: rgba(255,255,255,.08); }
-.zm-badge svg { width: 34px; height: 34px; padding: 6px; margin-bottom: 4px; border-radius: 11px; background: rgba(255,255,255,.18); box-shadow: 0 1px 0 rgba(255,255,255,.3) inset; }
-.zm-on { font-size: .68rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; opacity: .85; }
-.zm-badge b { font-size: 1.05rem; line-height: 1.2; }
-.zm-badge small { font-size: .8rem; opacity: .9; }
-.zm-min { display: inline-flex; align-items: center; gap: 5px; margin-top: 8px; padding: 3px 10px 3px 7px; border-radius: 99px; background: rgba(255,255,255,.95); color: var(--zc); font-size: .8rem; font-weight: 800; }
-.zm-badge .zm-min svg { width: 14px; height: 14px; padding: 0; margin: 0; border-radius: 0; background: none; box-shadow: none; }
-.zm-body { padding: 16px 20px; background: linear-gradient(180deg, var(--zb), #fff 80%); }
-.zm-body h3 { margin: 0 0 6px; font-size: 1.02rem; color: var(--ink); }
-.zm-body > p { margin: 0; }
-.zm-steps { margin: 10px 0 0; padding: 0; list-style: none; counter-reset: zm; display: grid; gap: 6px; }
-.zm-steps li { counter-increment: zm; position: relative; padding: 6px 10px 6px 38px; border-radius: 10px; background: rgba(255,255,255,.8); border: 1px solid color-mix(in srgb, var(--zc) 14%, #fff); }
-.zm-steps li::before { content: counter(zm); position: absolute; left: 9px; top: 6px; width: 21px; height: 21px; border-radius: 50%; display: grid; place-items: center; background: var(--zc); color: #fff; font-size: .75rem; font-weight: 800; }
-.zm-icq { margin-top: 10px; border-radius: 10px; background: #fff; border: 1px dashed color-mix(in srgb, var(--zc) 40%, #fff); }
-.zm-icq summary { cursor: pointer; padding: 7px 12px; list-style: none; display: flex; gap: 8px; align-items: baseline; }
-.zm-icq summary::-webkit-details-marker { display: none; }
-.zm-icq summary b { flex: none; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--zc); }
-.zm-icq p { margin: 0; padding: 0 12px 9px 12px; color: var(--ink-2); }
-@media (max-width: 640px) { .kit.onlinecard { grid-template-columns: 1fr; } .zm-badge { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px; } .zm-badge svg { margin: 0; } .zm-min { margin: 0 0 0 auto; } }

@@ -1020,6 +1020,14 @@ v9.8 (DEC10 Week 4 Day 1 — Reading to write (2A) improved; table headings read
 - Saved-work ids unchanged; new ids: b3-cloze, b5-icq, b5-check, b8-dt. DEC15 unchanged except the table heading sizes
   rule, which is DEC10-only ([data-course="dec10"]).
 
+v9.20 (4A + 5A: normal lessons again, more sharing, no coins)
+- The online banners and the "How we work online today" fold are gone, with their code (kit.js, kit.css) and picture. The two lessons work in any classroom, as usual.
+- 4A Vocabulary: the coin task is now a fill-the-gap quick check with the 8 words (a2-cloze).
+- 4A Questions 6-7: back to a normal quiz (a5-q67). New optional "Greenwashing detective": tap the vague claims on three clothing labels, then post a green claim you have seen.
+- More sharing in the Class discussion: action number + barrier (1A), "There's a rise in ..., however ..." (2A), group's best spin sentence (2B), "Initially, I thought ..." (2C), summary vs synthesis (5A Exercise 1).
+- Spin and speak steps (2B) and discussion roles (5A Exercise 6) are ordinary steps now.
+- Teacher notes: the a3 note is back to the TB speed note; no screen-share or room wording.
+
 v9.19 (4A + 5A: no "Zoom" — students share on the page)
 - The banner block is now { type: 'online', mode: 'main'|'group'|'post'|'vote'|'solo'|'watch', … } (js/kit.js,
   css/kit.css .onlinecard): label "Online class", no Zoom words. Chat waterfalls → posts in the Class discussion under
