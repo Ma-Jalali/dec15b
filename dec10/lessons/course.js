@@ -475,6 +475,35 @@ window.DEC15_COURSE = {
           stages: ['lrw'], tones: ['blue'],
           scripts: ['dec10/lessons/week5/sources.js', 'dec10/lessons/week5/d10w5d5.js'] }
       ]
+    },
+    {
+      /* Week 7 follows the revised weekly map: each Day page holds what is taught on that weekday (TB lesson codes kept). */
+      n: 7, theme: 'Sustainable fashion',
+      summary: 'Can fashion ever be truly sustainable? Read about fashion and the EU Textile Strategy, question an author’s argument, spot greenwashing in a news report, synthesise three sources, discuss the limits of AI — and give your Interactive Presentation.',
+      image: 'dec10/assets/week7/hero-d10w7d1.svg',
+      imageAlt: 'Illustration: a clothes rail with a magnifying glass on a “100% sustainable?” tag, a reading with highlighted lines and a pile of thrown-away clothes.',
+      days: [
+        { id: 'd10w7d1', day: 1, status: 'ready', title: 'Fashion: read it, question it', art: 'reading',
+          parts: ['1A Reading to speak', '2A Interactive Discussion individual questions', '3A Practice video set-up (homework)', '7A AST: Digital literacy and AI homework'],
+          stages: ['reading', 'idq', 'ipvideo', 'aihw'], tones: ['teal', 'plum', 'amber', 'blue'],
+          scripts: ['dec10/lessons/week7/sources.js', 'dec10/lessons/week7/d10w7d1.js'] },
+        { id: 'd10w7d2', day: 2, status: 'ready', title: 'Get ready to present', art: 'feedback',
+          parts: ['8A AST: Digital literacy and AI homework follow-up', '9A Getting the audience’s attention', '10A Practice videos: peer feedback, reflection and planning'],
+          stages: ['aifollow', 'hooks', 'ipvideos'], tones: ['blue', 'amber', 'plum'],
+          scripts: ['dec10/lessons/week7/sources.js', 'dec10/lessons/week7/d10w7d2.js'] },
+        { id: 'd10w7d3', day: 3, status: 'ready', title: 'Interactive Presentation Assessment (day 1)', art: 'assessment',
+          parts: ['11A Interactive Presentation Assessment'],
+          stages: ['ipa'], tones: ['clay'],
+          scripts: ['dec10/lessons/week7/sources.js', 'dec10/lessons/week7/d10w7d3.js'] },
+        { id: 'd10w7d4', day: 4, status: 'ready', title: 'Greenwashing: listen, combine, stay flexible', art: 'listening',
+          parts: ['4A Listening to speak', '5A Mediation', '6A STAR moment'],
+          stages: ['listening', 'mediation', 'star'], tones: ['teal', 'green', 'amber'],
+          scripts: ['dec10/lessons/week7/sources.js', 'dec10/lessons/week7/d10w7d4.js'] },
+        { id: 'd10w7d5', day: 5, status: 'ready', title: 'Interactive Presentation Assessment (day 2)', art: 'assessment',
+          parts: ['12A Interactive Presentation Assessment'],
+          stages: ['ipa'], tones: ['clay'],
+          scripts: ['dec10/lessons/week7/sources.js', 'dec10/lessons/week7/d10w7d5.js'] }
+      ]
     }
   ]
 };
