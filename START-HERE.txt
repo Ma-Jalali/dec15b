@@ -1020,6 +1020,17 @@ v9.8 (DEC10 Week 4 Day 1 — Reading to write (2A) improved; table headings read
 - Saved-work ids unchanged; new ids: b3-cloze, b5-icq, b5-check, b8-dt. DEC15 unchanged except the table heading sizes
   rule, which is DEC10-only ([data-course="dec10"]).
 
+v9.19 (4A + 5A: no "Zoom" — students share on the page)
+- The banner block is now { type: 'online', mode: 'main'|'group'|'post'|'vote'|'solo'|'watch', … } (js/kit.js,
+  css/kit.css .onlinecard): label "Online class", no Zoom words. Chat waterfalls → posts in the Class discussion under
+  the activity ("3, 2, 1 — post!"); polls → the on-page choices, bets and scales; the annotate step is removed (the
+  diagram is tappable on the page); breakout rooms → group rooms. Teacher notes reworded the same way.
+- Picture f-zoom-howto.svg → f-online-howto.svg ("How we work online today"); two picture descriptions reworded.
+
+v9.18 (Guest class: Home link)
+- guest.html: the first side-panel link is "Home" (house icon) and opens today's lesson; it is highlighted on the
+  lesson overview. DEC10/DEC15 keep "Course map".
+
 v9.17 (One-day GUEST CLASS: guest.html — DEC10 Week 7 Thursday 4A + 5A only)
 - Link for guests: https://ma-jalali.github.io/dec15b/guest/ (or .../guest.html). Course map: guest/lessons/course.js;
   lesson: guest/lessons/today.js (loads d10w7d4.js, keeps only 4A + 5A, gives it the id d10g7d4). guest.html is made

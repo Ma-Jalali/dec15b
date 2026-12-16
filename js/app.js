@@ -162,7 +162,10 @@ if (PR) { const el = document.getElementById('side-print'); if (el) el.hidden = 
 if (PICK) { const el = document.getElementById('side-pick'); if (el) el.hidden = false; }
 /* Guest class: only today's lesson and the class around it (chats, class board, shared work, readings, My workspace) —
    no course map, week strip, other weeks or outside links. CSS (css/courses.css) keeps them hidden too. */
-if (GUEST) { document.body.classList.add('is-guest'); ['side-home', 'side-pebble', 'side-copy', 'side-pick', 'side-print'].forEach(id => { const el = document.getElementById(id); if (el) el.hidden = true; }); }
+if (GUEST) { document.body.classList.add('is-guest');
+  const home = document.getElementById('side-home');   // guests: "Home" (top of the side panel) = today's lesson
+  if (home) { home.href = L('overview'); home.title = 'Today’s lesson'; home.querySelector('.side-ic').innerHTML = icon('home'); home.querySelector('.side-tx').textContent = 'Home'; }
+  ['side-pebble', 'side-copy', 'side-pick', 'side-print'].forEach(id => { const el = document.getElementById(id); if (el) el.hidden = true; }); }
 const kit = window.createDEC10Kit ? window.createDEC10Kit({ getState: () => state, save, rerender: () => rerender(), esc, strip, icon, toast, findBlock, confetti: el => play?.confetti(el) }) : null;
 /* feedback forms, stance scale, quiz board and "Share with classmates" (js/forms.js) */
 /* Chats: the WhatsApp-style page for the class (js/chats.js) */
@@ -1356,11 +1359,12 @@ function paintNav(route = navRoute) {
   if (route !== 'home' && lesson.week !== navLessonWeek) { navLessonWeek = lesson.week; navWeekOpen = null; }   // a lesson in another week opens its own week
   [['side-lesson', 'overview'], ['side-readings', 'sources'], ['side-board', 'board'], ['side-chats', 'chats'], ['side-shared', 'shared'], ['side-calendar', 'calendar'], ['side-assess', 'assessments'], ['side-lab', 'lab'], ['side-downloads', 'downloads'], ['side-print', 'print'], ['side-pick', 'picker']].forEach(([id, r]) => { const el = $('#' + id); if (!el) return; el.classList.toggle('active', route === r); if (route === r) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current'); });
   paintLessonNav(route);
-  $('#side-home').classList.toggle('active', route === 'home');
+  const atHome = route === 'home' || (!!GUEST && route === 'overview');   // a guest's home is today's lesson
+  $('#side-home').classList.toggle('active', atHome);
   const ws = route === 'planner' || route === 'notebook';   // My workspace: planner + notebook
   $('#side-planner')?.classList.toggle('active', ws);
   if (ws) $('#side-planner')?.setAttribute('aria-current', 'page'); else $('#side-planner')?.removeAttribute('aria-current');
-  if (route === 'home') $('#side-home').setAttribute('aria-current', 'page'); else $('#side-home').removeAttribute('aria-current');
+  if (atHome) $('#side-home').setAttribute('aria-current', 'page'); else $('#side-home').removeAttribute('aria-current');
   paintWeekbar(route);
 }
 /* ───────── the week menu bar on top of every page ─────────
