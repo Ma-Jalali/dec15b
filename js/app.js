@@ -273,6 +273,8 @@ B.cards = b => `<section class="block cards-block${b.pick ? ' cards-pick' : ''}"
 /* games and interactive blocks (js/play.js): flash, sort, flip, spinner, chat, promptbuilder, contract */
 if (play) Object.assign(B, play.B);
 if (kit) Object.assign(B, kit.B);
+/* vote: a live class vote (js/wall.js); without online saving it is a simple choice */
+B.vote = b => wall && wall.enabled ? wall.voteHTML(b) : B.choose({ id: b.id, title: b.question, options: b.options });
 B.tip = b => `<p class="block tip" data-help>${icon('bulb')}<span>${b.text}</span></p>`;
 /* rule: one grammar or referencing rule, explained the way a teacher presents it (Language Lab "Learn" tab)
    { type: 'rule', n, title, explain, form?: 'pattern (HTML)', examples?: [['ok' | 'no', 'sentence (HTML)', 'why / fix (HTML)?']], note?, check?: { q, a } }
