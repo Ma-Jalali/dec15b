@@ -1020,6 +1020,22 @@ v9.8 (DEC10 Week 4 Day 1 — Reading to write (2A) improved; table headings read
 - Saved-work ids unchanged; new ids: b3-cloze, b5-icq, b5-check, b8-dt. DEC15 unchanged except the table heading sizes
   rule, which is DEC10-only ([data-course="dec10"]).
 
+v9.16 (DEC10 Week 7 Thursday — 4A Listening to speak + 5A Mediation redesigned for teaching ONLINE on Zoom)
+- New block `zoom` (js/kit.js, css/kit.css): a coloured banner that says where the work happens (main room, breakout
+  rooms, chat waterfall, poll, annotate, on your own, screen share), for how long, the exact steps and an ICQ.
+  { type: 'zoom', mode, minutes?, who?, title?, text, steps?: [..], icq?: [q, a] }. Every 4A/5A activity opens with one.
+- 4A: "How we work on Zoom today" fold (f-zoom-howto); tappable EU actions (hotspot, the TB list kept in a fold);
+  vocabulary in context + a confidence bet (a2-bet replaces a2-match); gist prediction (a3-predict); video map figure +
+  a fast-notes squeeze warm-up with our own sentences (a4-sq); shared live room table for comparing notes (a5-live);
+  Q6–7 as a bet (a5-bet67 replaces a5-q67, same items/answers); chat waterfalls; topic × stem spinner (a7-spin);
+  circularity diagram as a hotspot (solutions/challenges per stakeholder), a rigid → flexible rule card, before/after
+  scales (a8-scale, a8-scale2) and a live class table per stakeholder (a8-live).
+- 5A: breakout guessing game; summary vs synthesis figure + rule card; Venn diagram of the 1–5 answers in a fold;
+  stance scale (b6-stance), synthesis builder with lights (b6-dt) and discussion roles (speaker, responder, timekeeper).
+- Teacher notes hold the three Zoom poll texts (a1) and Zoom tips. Art: one picture per activity (v-d10w7d4-*.svg),
+  two section pictures (s-d4-*.svg) and five teaching figures (f-*.svg) in dec10/assets/week7/.
+- TB texts, tasks, answers and their order are unchanged; activity ids unchanged.
+
 v9.15 (DEC10 Week 7 — Sustainable fashion; dec10/lessons/week7/, dec10/assets/week7/)
 - Five Day pages, ordered by the REVISED weekly map (each page = what is taught that weekday; TB lesson codes kept):
   Mon d10w7d1: 1A Reading to speak (Giraldi et al., 2024; persuasive stems; Criticality with Pucker, 2022) · 2A ID
