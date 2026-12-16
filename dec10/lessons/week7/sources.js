@@ -1,0 +1,133 @@
+/* DEC10 · Week 7 — protected course texts (copied exactly from the Teacher's Book; do not edit).
+   Text A  giraldi   W7 D1. 1B Reading to speak (also Text A in the 5A Mediation)
+   Text B  abcgreen  W7 D2. 4A Listening to speak · transcript of the ABC News video (also Text B in the 5A Mediation)
+   Text C  adamk     W7 D2. 5B Mediation
+           pucker    W7 D1. 1A Criticality (shortened, language not adapted — as in the TB)
+   The ABC transcript keeps the TB spelling (e.g. “specifity”, “Gotts”, “Oecotex”). "PAUSE HERE" lines are the teacher's pause points. */
+window.DEC15_SOURCES = [
+  {
+    "id": "giraldi",
+    "short": "Reading · Text A · Fashion Highlight",
+    "title": "Fashion, consumption and sustainability",
+    "cite": "Giraldi et al. (2024)",
+    "kind": "Core reading",
+    "reference": "Adapted from: Giraldi, L., Maini, M., & Morelli, F. (2024). Design solutions for conscious and sustainable fashion consumption. Fashion Highlight, 3, 112–121. https://doi.org/10.36253/fh-2714",
+    "citeAs": "Cite source as Giraldi et al. (2024) OR (Giraldi et al., 2024)",
+    "paragraphs": [
+      "A. Consumption is one of the main drivers of the world economy, yet there is substantial evidence that it continues to impact the health of the planet. In recent years, the fast fashion phenomenon has emerged as a central issue connected to sustainability, positioning it as the second most environmentally damaging industry after oil (Bailey et al., 2022). A major global challenge is the growing amount of textile waste, as most clothing ends up in landfills. This happens even though many textile products could be recycled or reused.",
+      "B. Many consumers are not fully aware of how unsustainable the fashion industry is. This is often due to poor or unclear messages from brands about how their clothes are made. This includes where the raw materials come from, how the clothes are produced, and how they are transported and thrown away. It is imperative to consider, too, the effect of greenwashing practices in this process. Some companies try to look more sustainable than they really are. This makes the problem worse (Peña et al., 2023), because greenwashing confuses the public and may distort how seriously people view environmental problems. This leads to the perpetuation of harmful production and consumption habits.",
+      "C. The idea of a circular economy is gaining momentum in the fashion world. Many experts agree that urgent and sustainable changes are needed (Hugo et al., 2021). The data is compelling: in 2018, the fashion industry was responsible for emitting 2.1 billion tons of greenhouse gasses, accounting for about 4% of worldwide emissions (Berg et al., 2020) —a process in which the spread of globalization has greatly exacerbated the issue (Diddi et al., 2019). The Ellen MacArthur Foundation (2017) reported that around $500 billion is lost every year because many clothes are only worn a few times before becoming waste, and are not donated or recycled.",
+      "D. To understand why people buy so many clothes, we need to look at what influences their choices. One major factor is the fast fashion industry. It offers many new collections each year at very low prices. A closer look reveals that this significantly low price point likely comes from exploitative practices—exploiting people and the environment. This is a problem which has drawn scrutiny to the fashion system over the years, and it is quite likely that it has sparked conversations around sustainability in the sector.",
+      "E. Since the 1960s, clothing has been a way for young people to send messages, share ideas, and express their hopes (Giraldi, 2022). It has also been the vehicle for expression of social and personal attitudes. Currently, clothing expresses social values tied to inclusion and social commitment, among others. These values reflect the growing awareness of social responsibility among consumers, prompting them to seek out brands and products that align with their values and beliefs.",
+      "F. The way younger generations see the fashion industry shows a new mindset in society. Several factors, such as digital technology, are helping new fashion habits grow. These new habits are already changing the contemporary fashion world. As a result, there is more pressure on the industry to use eco-friendly practices to reduce harm. The demand for change is growing. In response, the United Nations Department of Economic and Social Affairs for Sustainable Development is working to reduce the environmental and social costs of fashion. They are doing this by supporting the Sustainable Development Goals.",
+      "G. One important step in Europe is the European Commission’s EU Textile Strategy. It aims to change how the industry and consumers act. The goal is to create a sustainable ecosystem for textiles by the end of the decade. The Strategy wants to build a greener and more competitive industry that can handle global challenges. The plan is for:",
+      "• all textile products in the EU to be durable, repairable and recyclable, free from harmful substances, and made in ways that respect social rights and the environment",
+      "• services for re-use and repair to be easy to access",
+      "• a textiles sector that is strong, modern, and fair",
+      "• companies to take responsibility for their products across the whole value chain, with better systems for recycling and less incineration and use of landfills",
+      "The Strategy also includes these actions for the EU Commission:",
+      "• create design rules so textiles last longer, are easier to fix and recycle, and include recycled content",
+      "• provide clearer information and a Digital Product Passport",
+      "• reduce overproduction and overconsumption, and stop destroying unsold or returned textiles",
+      "• reduce the release of microplastics from synthetic textiles",
+      "• fight greenwashing to help consumers make better choices and understand sustainable fashion",
+      "• incentivise circular business models, such as reuse and repair services",
+      "H. Initiatives like the EU Textile Strategy and actions by the United Nations exemplify strategic approaches aimed at mitigating impacts of unsustainable practices in the fashion industry. Consumers are becoming more aware and are asking for sustainable products. This shows that the market is starting to change. To support this change, all groups—manufacturers, consumers, policymakers, and advocacy groups—must continue working together. The fashion industry’s future will depend on how well it can meet these new expectations. It must lower its environmental impact while staying economically successful."
+    ]
+  },
+  {
+    "id": "pucker",
+    "short": "Reading · Criticality · Harvard Business Review",
+    "title": "The myth of sustainable fashion",
+    "cite": "Pucker (2022)",
+    "kind": "Criticality reading (authentic, shortened)",
+    "reference": "Pucker, K. P. (2022, January 14). The myth of sustainable fashion. Harvard Business Review. https://hbr.org/2022/01/the-myth-of-sustainable-fashion",
+    "citeAs": "Cite as Pucker (2022) or (Pucker, 2022). The article has been shortened, but the language has not been adapted. The author is a professor of practice at The Fletcher School at Tufts University and was formerly the chief operating officer of Timberland.",
+    "paragraphs": [
+      "A. Few industries tout their sustainability credentials more forcefully than the fashion industry. The sad truth, however, is that all this experimentation and supposed “innovation” in the fashion industry over the past 25 years have failed to lessen its planetary impact—a loud wake up call for those who hope that voluntary efforts can successfully address climate change and other major challenges facing society.",
+      "B. To fully understand just how drastically the market has failed the planet in the fashion industry, let’s look more closely at why sustainable fashion is anything but sustainable.",
+      "## Do as I Say, Not as I Do",
+      "C. Most discouragingly, increasing environmental damage has come at a time of heightened transparency, NGO persistence and escalating environmental concerns. It’s not as if “sustainability” isn’t on the agenda for fashion companies. Statements from fast fashion brands such as Primark (a retailer of $3.50 T-shirts) that promise to “make more sustainable fashion affordable for all” are representative of the shift in the times. But several common steps that companies are taking are not having their intended effect:",
+      "D. Transparency: When Timberland issued its first corporate social responsibility report (CSR) in 2002, it was an outlier. Two decades later, all public fashion companies present their environmental, social, and governance performance in thicker, glossier forms. In this instance, volume is not a good proxy for progress. As a recent Business of Fashion report noted, “with no standardized language or regulated frameworks, deciphering what companies are actually doing is extremely challenging.” Most CSR reports do not accurately quantify the full carbon emissions profile of fashion brands and remain unaudited by external parties.",
+      "E. Recycling: Recycling is oversold. This is due to a host of reasons including the inability to plan design at scale due to the variability of supply; limits to recycling technology (e.g., it remains near impossible to recycle goods made from multiple inputs); limited infrastructure; and shorter, lower-quality fibres resulting from recycled inputs and high cost. As a result of these obstacles, less than 1% of all clothing is recycled into new garments.",
+      "F. Worse yet, recycling does little to limit environmental damage while exacerbating inequality. Recycling bins in H&M and Zara stores are a guilt-free placebo that encourages ever more consumption. Most donated items end up in landfills in poor countries. At the same time, a recent life cycle analysis (LCA) on cotton jeans revealed that the climate change impact of buying and disposing of a pair of jeans is almost the same as upcycling the jeans into a new pair.",
+      "## What then, can be done?",
+      "G. Retire “Sustainability”: Less unsustainable is not sustainable. To their credit, Patagonia no longer uses the term. At the same time, fashion companies should not be allowed to simultaneously profess their commitment to sustainability, while opposing regulatory proposals that deliver the same end. Nike, for example, a brand that has committed to science-based targets, gets a poor rating from ClimateVoice for lobbying (as a member of the Business Roundtable) against the Build Back Better legislation and its provisions to address climate change.",
+      "H. Ultimately, businesses must disclose their lobbying efforts, use their clout to effect positive change while engineering a business system that is regenerative. To demonstrate progress, stewardship reports should become mandatory, more quantitative, thinner, more attuned to planetary thresholds and be subject to annual external audits.",
+      "I. Redefine Progress: GDP was never intended to be the overarching system goal. It is limited in many ways. For example, it counts the number of cars an economy produces, but not the emissions they generate. The OECD is experimenting with a different marker focused on “wellbeing” that includes social, natural, economic, and human capital. India is considering an Ease of Living index. A new goal is needed to better balance societal progress.",
+      "J. After a quarter century of experimentation with the voluntary, market-based win-win approach to fashion sustainability, it is time to shift. Asking consumers to match their intention with action and to purchase sustainable, more expensive fashion is not working. Were consumers really willing to spend more, sifting through claims, labels and complexity is too much to ask. At the same time, it is also wishful thinking to hope that investors, with their short time horizons and index-based performance goals, will pressure companies to respect planetary boundaries.",
+      "K. Fashion is often said to both reflect and lead culture—the industry has a once-in-history opportunity to demonstrate that creativity and respect for boundaries can lead to authentic sustainability."
+    ]
+  },
+  {
+    "id": "abcgreen",
+    "short": "Listening · Text B · ABC News video",
+    "title": "How to spot “greenwashing” terms in fashion, food and cosmetics",
+    "cite": "ABC News (2023)",
+    "kind": "Core listening transcript",
+    "reference": "ABC News. (2023, March 4). How to spot “greenwashing” terms in fashion, food and cosmetics [Video]. https://www.abc.net.au/news/2023-03-04/how-to-spot-greenwashing-terms-in-fashion-food-cosmetis/102053806",
+    "citeAs": "Cite as ABC News (2023) or (ABC News, 2023). Speakers: Host; LT (Lucianne Tonti); AH (Andrew Hughes).",
+    "paragraphs": [
+      "## Section A",
+      "Host: How damaging or costly can it be for a fashion brand not to be sustainable or eco-friendly?",
+      "LT: Well, look, it really depends. It depends who their customer is. It depends what kind of product they’re selling.",
+      "We have kind of the consumer split into two categories. So there’s definitely, as Andrew was saying, a rise in consciousness around sustainability, and we know that customers are willing to pay more for sustainable clothing. But on the flip side, we’re also seeing a rise in ultra-fast fashion, companies like Shein and Boohoo, where really sustainability is not a question for the customers who are interested in buying those kind of clothes.",
+      "So as much as we see the industry kind of reaching to do better, on the one hand, there’s also a lot of actors who are not interested in sustainability, but they are interested in latching on to sustainable terms, because fashion is trend-focused and trend-driven, and nobody kind of escapes those motivations.",
+      "## Section B",
+      "Host: And Andrew, I think that’s one big thing that the ACCC is jumping on. It’s found that these companies are greenwashing or misleading the public on just how environmentally friendly they are, often using those very vague terms. What does that greenwashing practically look like, and how are these companies getting away with it?",
+      "AH: So some of the terms to look at are things like saying zero emissions, or biodegradable, or it’s good for the environment, or be kind to the planet. So they’re playing on your emotional responses towards the brand and wanting to do something nice for the environment. I mean, look at my backdrop now compared to the one before.",
+      "Everyone loved those backdrops in Albany. Wow, I want to move there right now. But you can see the value in how we respond emotionally so quickly to images which contain the environment, which speak to our need for sustainability and to be green, and consumers respond very quickly to that over other brands.",
+      "So this is why I use these terms. Packaging, which is green, for example, has been proven to be seen as more environmentally aware than other products, which perhaps don’t use green in their colour. So if you have all those terms and they have a green packaging, consumers will believe that that product is good for the environment, even though there may not be any scientific proof it is.",
+      "That’s the thing about how it works, yeah.",
+      "PAUSE HERE",
+      "## Section C",
+      "Host: Yeah, that’s really interesting. Lucianne, how does it play out in the fashion world?",
+      "LT: Yeah, very similar. The use of terms kind of sustainable is a great example of a term that’s not regulated, so people can throw it around as much as they like. Natural, organic even, can be misused.",
+      "Recycled is a big one. Companies will say something is made from recycled materials, but they won’t specify exactly what percentage of the garment is made of recycled materials. And even then, often the quality using recycled fibres is compromised, and so they have to be blended with other things that kind of negate the actual overall impact.",
+      "So it’s really kind of the Wild West in terms of what brands and companies can get away with versus what is actually sustainable. So it’s really important when you’re a consumer to be looking for specifity. So you really want a garment to be able to say where the origin of the fibre is.",
+      "Is the wool Australian, for example? Where was it milled? Where was it made, turned into a garment?",
+      "What is the name of the factory? What is the location of the factory? As detailed as possible.",
+      "That’s when you know a company has really done their homework in terms of tracking their supply chain and their carbon emissions all the way through. The vaguer the terms, the more likely it is that what you’re buying is actually just something that someone’s completely greenwashing and it isn’t sustainable at all.",
+      "## Section D",
+      "Host: Andrew, this initial sweep from the ACCC found that greenwashing is widespread, and they’ve said that they’ll investigate further. What needs to happen to tighten up the system?",
+      "AH: We need to have government regulations in this space, and I’m surprised there’s not more, to be honest. And I’m surprised I haven’t heard more from the Greens and other people who talk about the environment a lot, because that’s a space they should be in. It’s so relevant to so many consumers as our behaviour is being dictated to by these brands.",
+      "At the same time, when we get let down by greenwashing, we feel no longer we’re able to trust these terms when they’re used. So they need to put some enforcement in place to make sure that we can believe when someone says it is sustainable, it is going to be recycled. We’ve seen recently where the soft plastic scheme went under, that the big brands did not step in, the ones of the big retailers who helped run that scheme.",
+      "They were not willing to step up to the mark and say, hey, hang on, we’ll fund these schemes and programs. So there needs to be some enforcement there in place to make sure, number one, the schemes themselves are viable and sustainable and that they’re doing what they say. So I think that should be up to the government to do that, to bring in a scheme.",
+      "We have my Gov, we have my health, we have my everything else you can think of. When I have my green or my environment, when we know that there’s some sort of way to regulate what’s going on, we can check it up on the internet, we can see the government’s looked into it and maybe it’s an idea for the future or just one way to start the conversation.",
+      "PAUSE HERE",
+      "## Section E",
+      "Host: Lucy, and until we have that website, that my green website that Andrew is talking about, when you speak about researching the details and making sure you’re across where your fabric, where the fabric comes from and all of those sorts of things, from a consumer perspective, how do you get started in doing that?",
+      "LT: Yeah, look, it’s a good question. I have a joke with my editor at The Guardian that we both need PhDs in material science to be doing the reporting that we do a lot of the time. But for a consumer, the best thing to do is your own research, good on you, the website is a really good resource.",
+      "It’s not a perfect resource, but it’s a really good place to start if you want to know what a brand’s ratings is and stance are on certain products. A sustainable brand will tell you, they will have detailed information on their website if they’re doing their homework. So it’s important to ask questions and to go and do your own investigations, look at what the brand is telling you, look for third party certifications like Gotts, like Oecotex, Bluesign, Reach, Lantermarket is another really good one.",
+      "And when they have those kind of credible certifications, because sometimes they will use things again to be misleading, you know that you kind of can trust that they’re doing what they say they’re doing. And you’re not buying something that’s been greenwashed. But look, I don’t believe that the onus should be on the consumer.",
+      "I agree with Andrew. I love the idea of a My Green website. It sounds absolutely fabulous.",
+      "And that’s, you know, that’s kind of the holy grail for where we want to go. Let’s get government on board and let’s put some regulations in place.",
+      "PAUSE HERE",
+      "## Section F",
+      "Host: Good morning, Andrew. In today’s climate, how valuable is that sustainable branding? When a brand or a company pitches themselves as environmentally friendly, how much value does that add?",
+      "AH: A lot. I mean, for some cases, it can be double the value of other products in the marketplace. So look at Tesla cars, for example, people are prepared to pay $70,000, $80,000 for a car maybe, which might be worth with an internal combustion engine only $40,000.",
+      "So other products, we know there’s a premium on these products around 20-30% in the retail product. So it’s definitely worth your time and money if you can do it and you can do it correctly."
+    ]
+  },
+  {
+    "id": "adamk",
+    "short": "Reading · Text C · Mediation",
+    "title": "Greenwashing and the Fashion Industry: Challenges in Sustainability",
+    "cite": "Adamkiewicz et al. (2022)",
+    "kind": "Mediation reading",
+    "reference": "Adamkiewicz, J., Kochańska, E., Adamkiewicz, I., & Łukasik, Rafał M. (2022). Greenwashing and sustainable fashion industry. Current Opinion in Green and Sustainable Chemistry, 38, Article 100710. https://doi.org/10.1016/j.cogsc.2022.100710",
+    "citeAs": "Cite as Adamkiewicz et al. (2022) or (Adamkiewicz et al., 2022).",
+    "paragraphs": [
+      "A. The fashion industry, valued at $2.4 trillion, employs 300 million people globally but is responsible for 2-8% of global greenhouse gas emissions and 20% of the world’s wastewater. Fast fashion, in particular, generates enormous waste, contributing to 9% of annual microplastic pollution in oceans.",
+      "B. While there has been a shift toward more sustainable practices, including recycling and circular economy initiatives, the industry is frequently accused of greenwashing. Greenwashing refers to the practice of overstating environmental efforts, often by focusing on minor improvements to distract from ongoing harmful practices (Becker-Olsen & Potucek, 2013). For example, companies might promote a single eco-friendly line while most products remain unsustainable, or exaggerate claims about recycling when only a small portion of materials are reused.",
+      "C. This issue is compounded by the rise of eco-labels and certifications that often lack transparency. Many of these labels create the impression of sustainability but fail to address the systemic issues in production, waste, and pollution (Kaner, 2021). Studies suggest that up to 96% of brands engaging in green marketing are guilty of greenwashing.",
+      "D. Most millennial consumers are now demanding more ethical and environmentally friendly products. However, studies show that, overall, consumers still prioritise convenience and price over sustainability, making real change difficult (Mandaric, 2022).",
+      "E. There is growing interest in transforming the fashion industry to produce genuinely sustainable products. For instance, designing for sustainable consumption is an approach that tries to reduce the industry's environmental footprint. It promotes eco-friendly materials like cotton, hemp, wool, and silk. However, while these natural fibres are more sustainable, they still have environmental drawbacks, such as requiring large amounts of land, fertilizers, and water, which contribute to greenhouse gas emissions and soil degradation. Therefore, these materials must also be produced in a way that minimizes environmental harm.",
+      "F. Beyond fabrics, the fashion industry uses over 8,000 different chemicals, including dyes, softeners and flame retardants. Some of these can be replaced with eco-friendly alternatives, such as using supercritical CO2 for dyeing. Despite these efforts, disposing of used clothing safely and evaluating its full environmental impact remains a challenge. For a long time, the term “sustainability” has been used primarily as a marketing tool, with the recycling and reuse of textiles rarely considered during the production process.",
+      "## The Role of Regulations and Certification",
+      "G. One example of a regulation that aims to reduce greenwashing is the European Union’s REACH law. It requires companies to give information about hazardous substances used in making clothes. This helps consumers make better choices. However, the regulation only applies within the EU, and it is not strongly enforced in low-cost manufacturing countries.",
+      "H. The fashion industry also needs to stop using unclear environmental claims and start following stricter certification systems. These systems should have specific rules for what sustainability means. Some experts say that consumers must also change their behaviour. They need to actively look at how sustainable a product is instead of just trusting marketing.",
+      "I. Even with these efforts, greenwashing continues to undermine real attempts to make the industry more sustainable. This makes it hard for consumers to trust even the companies that are trying to improve. That is why raising consumer awareness and strengthening regulations are essential for building a truly sustainable fashion industry."
+    ]
+  }
+];

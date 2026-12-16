@@ -18,6 +18,8 @@
      squeeze  { type: 'squeeze', id, title?, hint?, items: [{ text, max, model }] }
               turn a sentence into notes in a few characters (symbols, abbreviations), then compare with a model.
      sticky   { type: 'sticky', title?, text, color? }   a pinned note for one key idea
+     zoom     { type: 'zoom', mode: 'main'|'breakout'|'chat'|'poll'|'annotate'|'solo'|'share', minutes?, who?, text, steps?: [..], icq?: [q, a] }
+              online class (Zoom) banner: where the work happens, for how long, and exactly what to do (v9.16)
      pairs    { type: 'pairs', items: [{ from, to, tag?, note? }] }   before → after examples, [[changed words]] highlighted
      hotspot  { type: 'hotspot', src, alt, caption?, title?, hint?, size?, spots: [{ x, y, label?, title, text, color? }] }
               a picture with numbered markers (x, y in % of the picture); tapping one opens a pop-up with more detail
@@ -287,6 +289,25 @@ window.createDEC10Kit = function ({ getState, save, rerender, esc, strip, icon, 
 
   /* ───────── sticky: a pinned note for one key idea ─────────
      { type: 'sticky', title?, text, color?: 'yellow' | 'pink' | 'green' | 'blue', tilt?: number } */
+  /* ───────── zoom: an online-class banner (v9.16) ─────────
+     { type: 'zoom', mode, minutes?, who?, title?, text, steps?: ['…'], icq?: ['Check question?', 'Answer'] }
+     mode: main (everyone together) · breakout (breakout rooms) · chat (chat waterfall: type, wait, send together) ·
+           poll (Zoom poll or reactions) · annotate (draw on the shared screen) · solo (cameras on, work alone) · share (screen share) */
+  const ZM = {
+    main: ['Main room', 'Everyone together', '<rect x="3" y="5" width="18" height="12" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><circle cx="15" cy="10" r="1.8"/><path d="M6 15c.6-1.6 1.7-2.4 3-2.4s2.4.8 3 2.4m0 0c.6-1.6 1.7-2.4 3-2.4s2.4.8 3 2.4M9 20h6"/>'],
+    breakout: ['Breakout rooms', 'Small groups', '<rect x="2.5" y="3.5" width="8" height="7" rx="2"/><rect x="13.5" y="3.5" width="8" height="7" rx="2"/><rect x="2.5" y="13.5" width="8" height="7" rx="2"/><rect x="13.5" y="13.5" width="8" height="7" rx="2"/><circle cx="6.5" cy="7" r="1.3"/><circle cx="17.5" cy="7" r="1.3"/><circle cx="6.5" cy="17" r="1.3"/><circle cx="17.5" cy="17" r="1.3"/>'],
+    chat: ['Chat waterfall', 'Type, wait, send together', '<path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/>'],
+    poll: ['Poll', 'Vote in Zoom', '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 16v-3M12 16V8M16 16v-5"/>'],
+    annotate: ['Annotate', 'Draw on the shared screen', '<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>'],
+    solo: ['On your own', 'Cameras on · mics off', '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/>'],
+    share: ['Screen share', 'Watch the teacher’s screen', '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 13V7m-3 3 3-3 3 3M8 20h8"/>']
+  };
+  B.zoom = b => { const [label, sub, g] = ZM[b.mode] || ZM.main;
+    return `<section class="block kit zoomcall zm-${esc(b.mode || 'main')}" aria-label="Online class: ${esc(label)}">
+    <div class="zm-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${g}</svg><span class="zm-on">Zoom</span><b>${label}</b><small>${esc(b.who || sub)}</small>${b.minutes ? `<span class="zm-min">${icon('clock')}${esc(String(b.minutes))} min</span>` : ''}</div>
+    <div class="zm-body">${b.title ? `<h3>${b.title}</h3>` : ''}<p>${b.text}</p>${b.steps ? `<ol class="zm-steps">${b.steps.map(t => `<li>${t}</li>`).join('')}</ol>` : ''}${b.icq ? `<details class="zm-icq"><summary><b>Check</b>${b.icq[0]}</summary><p>${b.icq[1]}</p></details>` : ''}</div>
+  </section>`; };
+
   B.sticky = b => `<aside class="block kit sticky sticky-${b.color || 'yellow'}" style="--tilt:${b.tilt ?? -1.5}deg"><i class="sticky-pin" aria-hidden="true"></i>
     ${b.title ? `<h3>${b.title}</h3>` : ''}<div class="sticky-text">${b.text}</div></aside>`;
 

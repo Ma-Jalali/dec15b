@@ -1020,6 +1020,37 @@ v9.8 (DEC10 Week 4 Day 1 — Reading to write (2A) improved; table headings read
 - Saved-work ids unchanged; new ids: b3-cloze, b5-icq, b5-check, b8-dt. DEC15 unchanged except the table heading sizes
   rule, which is DEC10-only ([data-course="dec10"]).
 
+v9.16 (DEC10 Week 7 Thursday — 4A Listening to speak + 5A Mediation redesigned for teaching ONLINE on Zoom)
+- New block `zoom` (js/kit.js, css/kit.css): a coloured banner that says where the work happens (main room, breakout
+  rooms, chat waterfall, poll, annotate, on your own, screen share), for how long, the exact steps and an ICQ.
+  { type: 'zoom', mode, minutes?, who?, title?, text, steps?: [..], icq?: [q, a] }. Every 4A/5A activity opens with one.
+- 4A: "How we work on Zoom today" fold (f-zoom-howto); tappable EU actions (hotspot, the TB list kept in a fold);
+  vocabulary in context + a confidence bet (a2-bet replaces a2-match); gist prediction (a3-predict); video map figure +
+  a fast-notes squeeze warm-up with our own sentences (a4-sq); shared live room table for comparing notes (a5-live);
+  Q6–7 as a bet (a5-bet67 replaces a5-q67, same items/answers); chat waterfalls; topic × stem spinner (a7-spin);
+  circularity diagram as a hotspot (solutions/challenges per stakeholder), a rigid → flexible rule card, before/after
+  scales (a8-scale, a8-scale2) and a live class table per stakeholder (a8-live).
+- 5A: breakout guessing game; summary vs synthesis figure + rule card; Venn diagram of the 1–5 answers in a fold;
+  stance scale (b6-stance), synthesis builder with lights (b6-dt) and discussion roles (speaker, responder, timekeeper).
+- Teacher notes hold the three Zoom poll texts (a1) and Zoom tips. Art: one picture per activity (v-d10w7d4-*.svg),
+  two section pictures (s-d4-*.svg) and five teaching figures (f-*.svg) in dec10/assets/week7/.
+- TB texts, tasks, answers and their order are unchanged; activity ids unchanged.
+
+v9.15 (DEC10 Week 7 — Sustainable fashion; dec10/lessons/week7/, dec10/assets/week7/)
+- Five Day pages, ordered by the REVISED weekly map (each page = what is taught that weekday; TB lesson codes kept):
+  Mon d10w7d1: 1A Reading to speak (Giraldi et al., 2024; persuasive stems; Criticality with Pucker, 2022) · 2A ID
+  individual questions · after class: 3A practice video set-up + 7A AST AI homework (+ Yoodli sign-up).
+  Tue d10w7d2: 8A AI homework follow-up · 9A getting the audience's attention · 10A practice videos: peer feedback,
+  reflection, planning, Rehearse with Coach + Yoodli.  Wed d10w7d3: 11A IP Assessment (day 1).
+  Thu d10w7d4: 4A Listening to speak (ABC News, 2023) · 5A Mediation (Texts A, B, C) · 6A STAR moment.
+  Fri d10w7d5: 12A IP Assessment (day 2). Assessment pages have no test content (readiness, Q&A strategies, reflection).
+- Moved to Monday homework (TB order changed): 3A (videos needed for Tuesday's 10A), 7A (follow-up 8A is on Tuesday),
+  and the Yoodli sign-up (TB: after 5A). The map's "after class Tuesday: 7A" cell is a leftover of the swap.
+- Texts are exact TB copies in dec10/lessons/week7/sources.js (giraldi, pucker, abcgreen, adamk).
+- Answers the TB does not give are labelled "Suggested" (4A Q6–Q7, 5A Q6–Q7). Brands in the 1A warmer are named, not
+  shown as logos. The EU greenwashing infographic excerpts and the circularity diagram are redrawn as SVGs.
+- guide.js: Week 7 calendar follows the revised map; the IP timeline says Wednesday or Friday.
+
 v9.14 (DEC10 Assessments → Your score: a score calculator)
 - Under "Where your score comes from". Students type each result: listening and reading out of 30 correct answers,
   writing out of 80; speaking tasks in % for now. Each result counts result / max × its weight (e.g. 24/30 in Week 5

@@ -115,11 +115,11 @@ window.DEC15_GUIDE = {
         events: [{ type: 'skills', title: 'Academic Skills workshop: Presentations', times: [['a', '10:30–11:30am'], ['m', '1:00–2:00pm']] }] }
     ] },
     { n: 7, theme: 'Sustainable fashion', start: '2026-12-14', dates: '14–18 Dec', days: [
-      { class: [['W7 D1', 'Reading to speak'], ['W7 D1', 'Interactive Discussion: individual questions practice'], ['W7 D1', 'Interactive Presentation: practice video set-up']] },
-      { class: [['W7 D2', 'Listening to speak'], ['W7 D2', 'Mediation'], ['W7 D2', 'STAR moment']], hw: [['W7 D2', 'AST: Digital literacy & AI – critical engagement with AI-generated output']] },
-      { class: [['W7 D3', 'AST: Critical engagement with AI-generated output (homework follow-up)'], ['W7 D3', 'Presentation skills: getting the audience’s attention'], ['W7 D3', 'Interactive Presentation practice videos: peer feedback, reflection and planning']],
-        events: [{ type: 'chat', title: 'Chat Club', reg: true }] },
-      { class: [['W7 D4', 'Interactive Presentation Assessment (day 1)']], events: [{ type: 'assess', title: 'Interactive Presentation Assessment — day 1', counts: true }] },
+      { class: [['W7 D1', 'Reading to speak'], ['W7 D1', 'Interactive Discussion: individual questions practice']],
+        hw: [['W7 D1', 'Interactive Presentation: practice video set-up (upload before Tuesday’s class)'], ['W7 D2', 'AST: Digital literacy & AI – critical engagement with AI-generated output']] },
+      { class: [['W7 D3', 'AST: Critical engagement with AI-generated output (homework follow-up)'], ['W7 D3', 'Presentation skills: getting the audience’s attention'], ['W7 D3', 'Interactive Presentation practice videos: peer feedback, reflection and planning']] },
+      { class: [['W7 D4', 'Interactive Presentation Assessment (day 1)']], events: [{ type: 'assess', title: 'Interactive Presentation Assessment — day 1', counts: true }, { type: 'chat', title: 'Chat Club', reg: true }] },
+      { class: [['W7 D2', 'Listening to speak'], ['W7 D2', 'Mediation'], ['W7 D2', 'STAR moment']] },
       { class: [['W7 D5', 'Interactive Presentation Assessment (day 2)']], events: [{ type: 'assess', title: 'Interactive Presentation Assessment — day 2', counts: true }] }
     ] },
     { brk: true, title: 'Christmas and New Year break', start: '2026-12-21', end: '2027-01-03', dates: '21 Dec – 4 Jan', text: 'No classes. Classes start again on Tuesday 5 January.' },
@@ -164,7 +164,7 @@ window.DEC15_GUIDE = {
     { week: 3, title: 'Practice: listening & reading', kind: 'practice', text: 'After class on Friday.' },
     { week: 4, title: 'Practice: integrated writing', kind: 'practice', text: 'In class on Tuesday.' },
     { week: 5, title: 'LRW Assessment 1', kind: 'real', text: 'Friday · listening + reading + writing.' },
-    { week: 7, title: 'Interactive Presentation', kind: 'real', text: 'Thursday or Friday · 3 minutes + questions.' },
+    { week: 7, title: 'Interactive Presentation', kind: 'real', text: 'Wednesday or Friday · 3 minutes + questions.' },
     { week: 9, title: 'LRW Assessment 2', kind: 'real', text: 'Friday · counts more than LRW 1.' },
     { week: 10, title: 'Interactive Discussion', kind: 'real', text: 'Practice on Tuesday · assessment on Thursday or Friday.' }
   ],
