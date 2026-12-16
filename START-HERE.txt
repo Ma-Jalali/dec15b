@@ -1020,6 +1020,20 @@ v9.8 (DEC10 Week 4 Day 1 — Reading to write (2A) improved; table headings read
 - Saved-work ids unchanged; new ids: b3-cloze, b5-icq, b5-check, b8-dt. DEC15 unchanged except the table heading sizes
   rule, which is DEC10-only ([data-course="dec10"]).
 
+v9.17 (One-day GUEST CLASS: guest.html — DEC10 Week 7 Thursday 4A + 5A only)
+- Link for guests: https://ma-jalali.github.io/dec15b/guest/ (or .../guest.html). Course map: guest/lessons/course.js;
+  lesson: guest/lessons/today.js (loads d10w7d4.js, keeps only 4A + 5A, gives it the id d10g7d4). guest.html is made
+  by tools/build-sw.js (COURSES now takes `look`: the page uses DEC10's looks).
+- Own class: course maps can set `classId` (js/config.js DEC15_CLASS.id). Guests who create an account on guest.html
+  belong to class 'dec10guest': class list, chats, groups, announcements, board, answers switch, timer and presence show
+  only guests + teachers. The lesson id d10g7d4 keeps wall, Write together, live tables and progress apart from DEC10.
+- `guest: {…}` hides the course map, week strip, other weeks, PebblePad, Copy Detector, name wheel and print; every
+  other address goes back to today's lesson. Two lines that mention Monday's DEC10 lesson are reworded for guests.
+- Class guard (js/app.js classGuard): a guest account opening another class's page, or a DEC10 student opening
+  guest.html, sees a card with a link to their own page; no class features connect. Teachers open every class.
+  Only guest classes are checked, so unmoved DEC15/DEC10 accounts work as before. cloud.js now reads profiles.course.
+- Next guest group: change classId + the lesson id in today.js (see guest/lessons/course.js). No database change.
+
 v9.16 (DEC10 Week 7 Thursday — 4A Listening to speak + 5A Mediation redesigned for teaching ONLINE on Zoom)
 - New block `zoom` (js/kit.js, css/kit.css): a coloured banner that says where the work happens (main room, breakout
   rooms, chat waterfall, poll, annotate, on your own, screen share), for how long, the exact steps and an ICQ.
