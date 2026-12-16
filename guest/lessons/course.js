@@ -1,5 +1,5 @@
 /* GUEST CLASS — a one-day class for guest students (page: guest.html, made from index.html by tools/build-sw.js).
-   Guests see ONE lesson: DEC10 Week 7 Thursday, 4A Listening to speak + 5A Mediation (taught on Zoom).
+   Guests see ONE lesson: DEC10 Week 7 Thursday, 4A Listening to speak + 5A Mediation (taught online).
    HOW IT STAYS APART FROM DEC10
    - classId: the guests' own class. A guest who creates an account on guest.html belongs to this class, so the class
      list, chats, study groups, announcements, class board, answers switch, timer and "who is online" show only the

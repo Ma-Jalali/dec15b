@@ -9,7 +9,7 @@
   L.title = 'Greenwashing: listen and combine';
   L.duration = 'About 3½ hours';
   L.sections = L.sections.filter(s => s.id === 'listening' || s.id === 'mediation');
-  L.journey = 'Welcome to today’s class on Zoom! First, discuss the EU’s actions for textiles, watch an ABC News report on how to spot greenwashing and take notes under five headings. Learn language to build an argument and persuade, and show flexibility when you look at a diagram of design for circularity. After the break, combine ideas from three sources — a reading, the ABC video and a new text on greenwashing — and use them in a short discussion.';
+  L.journey = 'Welcome to today’s online class! First, discuss the EU’s actions for textiles, watch an ABC News report on how to spot greenwashing and take notes under five headings. Learn language to build an argument and persuade, and show flexibility when you look at a diagram of design for circularity. After the break, combine ideas from three sources — a reading, the ABC video and a new text on greenwashing — and use them in a short discussion.';
   L.finish = { title: 'Well done!', text: 'Thank you for joining today’s class' };
   L.goalShort = 'academic discussions and integrated writing';
   /* two lines speak about Monday's DEC10 lesson, which guests did not have */

@@ -4,7 +4,7 @@
    Texts: ABC News (2023) transcript "abcgreen" (Text B), Giraldi et al. (2024) "giraldi" (Text A), Adamkiewicz et al. (2022) "adamk" (Text C)
    in sources.js — never changed here. The TB "after class" Yoodli sign-up (5A) was moved to Monday, because Tuesday's 10A uses it.
    Answers the Teacher's Book does not give are marked "Suggested".
-   4A and 5A are taught ONLINE on Zoom: each activity opens with a `zoom` banner (v9.16), and the teacher notes hold the Zoom polls. Activity ids are the keys of saved work — never rename them. */
+   4A and 5A are taught ONLINE: each activity opens with an `online` banner (v9.16). Students share ideas ON THE PAGE (Class discussion under each activity, Write together, shared tables, scales) — never in the video-call chat. Activity ids are the keys of saved work — never rename them. */
 (function () {
   const A = 'dec10/assets/week7/';
   const BOTH = ['Text A', 'Text B', 'Text C', 'Texts A & B', 'Texts A & C', 'Texts B & C', 'Texts A, B & C'];
@@ -25,7 +25,7 @@
     goalShort: 'the Interactive Discussion (Week 10) and your integrated writing',
     sections: [
       /* ═══════════════════════════════ 4A LISTENING TO SPEAK ═══════════════════════════════
-         Taught ONLINE (Zoom): every activity opens with a zoom banner (where the work happens + exactly what to do). */
+         Taught ONLINE: every activity opens with an online banner (where the work happens + exactly what to do). */
       {
         id: 'listening',
         number: '01',
@@ -50,12 +50,12 @@
               {
                 type: 'toggle',
                 ref: true,
-                title: 'How we work on Zoom today (read this first)',
+                title: 'How we work online today (read this first)',
                 blocks: [
-                  { type: 'figure', src: A + 'f-zoom-howto.svg', size: 'wide', alt: 'How we work on Zoom today: 1 keep the lesson open next to Zoom; 2 camera on, microphone off, unmute to speak; 3 chat waterfall: type your answer, wait, and press Enter when the teacher says 3, 2, 1; 4 in a breakout room, open Write together and choose your room number; 5 stuck? raise your hand in Zoom or in the lesson.', caption: 'Five habits for today’s online lesson.' }
+                  { type: 'figure', src: A + 'f-online-howto.svg', size: 'wide', alt: 'How we work online today: 1 keep this page open next to the video call; 2 camera on, microphone off, unmute to speak; 3 share your ideas on the page: post in the Class discussion under each activity; 4 group work: open Write together and choose your group number; 5 stuck? raise your hand on the page.', caption: 'Five habits for today’s online lesson.' }
                 ]
               },
-              { type: 'zoom', mode: 'breakout', minutes: 6, who: 'Pairs', text: 'In your breakout room, share your ideas about <b>2 or 3</b> of the action points. Tap the pictures to read each action in full.', steps: ['Choose your action points together.', 'Discuss them with the three questions.', 'Choose <b>one</b> idea to share with the class.'], icq: ['How many action points do you discuss?', '2 or 3 — not all six.'] },
+              { type: 'online', mode: 'group', minutes: 6, who: 'Pairs', text: 'In your group room, share your ideas about <b>2 or 3</b> of the action points. Tap the pictures to read each action in full.', steps: ['Choose your action points together.', 'Discuss them with the three questions.', 'Choose <b>one</b> idea to share with the class.'], icq: ['How many action points do you discuss?', '2 or 3 — not all six.'] },
               { type: 'do', n: 1, who: 'pair', text: 'On Monday we looked at the EU’s Textile Strategy. See the points listed below. In pairs, share your ideas about <b>2 or 3</b> of the action points.' },
               {
                 type: 'hotspot',
@@ -109,10 +109,10 @@
                   { label: 'Barriers', phrases: ['One potential barrier is …', 'This might be difficult because …'] }
                 ]
               },
-              { type: 'zoom', mode: 'chat', minutes: 3, who: 'Everyone', text: 'Back in the main room: share your ideas with the class in a <b>chat waterfall</b>.', steps: ['Type: <b>action number + one barrier</b> (e.g. “3 – brands want to protect exclusivity”).', 'Do <b>not</b> press Enter yet.', 'When the teacher says “3, 2, 1 — send!”, everyone sends together.'] },
+              { type: 'online', mode: 'post', minutes: 3, who: 'Everyone', text: 'Back together: share your ideas with the class in the <b>Class discussion</b> at the bottom of this activity.', steps: ['Choose <b>Idea</b> and type: <b>action number + one barrier</b> (e.g. “3 – brands want to protect exclusivity”).', 'Do <b>not</b> press Post yet.', 'When the teacher says “3, 2, 1 — post!”, everyone posts together. Then read and react to two classmates’ ideas.'] },
               { type: 'do', n: 2, who: 'class', text: 'Share your ideas with the rest of the class.' },
               { type: 'teacher', text: 'If students are struggling to think of examples, share the examples of <b>Burberry and Gucci</b> being caught and fined for burning unsold stock. They did this to ensure ‘exclusivity’ and ‘quality’ of their brand name (action 3).' },
-              { type: 'teacher', text: '<b>Zoom set-up (before class):</b> open the lesson with “Come to this page”; turn on the answers switch only when you check. Prepare <b>three Zoom polls</b> to launch later: <br>① a3 · “What is the focus of 0:00–0:52?” — A How to recycle clothes · B Different types of consumers · C New Australian laws. <br>② a5 · “Q6: Andrew expresses …” — A cautious optimism · B concerns about costs · C frustration and disbelief · D lack of hope. <br>③ a8 · “Consumers have the most power to make fashion sustainable” — Strongly disagree · Disagree · Agree · Strongly agree (run it before and after the discussion). <br>Breakouts: pairs for a1/a5, groups of 3–4 for a7/a8; tell each room its number so they choose it in “Write together”.' }
+              { type: 'teacher', text: '<b>Before class:</b> open the lesson with “Come to this page”; turn on the answers switch only when you check. Students share everything <b>on the page</b>, not in the video-call chat: the <b>Class discussion</b> under each activity (post, reply, react), <b>Write together</b> and the shared tables for group work, and the on-page choices and scales for votes (a3 prediction, a5 bets, a8 before/after scales). <br>Groups: pairs for a1/a5, groups of 3–4 for a7/a8; give each group a number so they choose it in “Write together”.' }
             ]
           },
           /* ───────── a2 · Vocabulary (10) ───────── */
@@ -125,7 +125,7 @@
             title: 'Vocabulary',
             goal: 'Check eight words and names from the video before you listen.',
             blocks: [
-              { type: 'zoom', mode: 'solo', minutes: 6, who: 'On your own, then the class', text: 'Read the short paragraph and guess the bold words. Then turn the cards and place your bets.', icq: ['Do you check the cards before or after you guess?', 'After — guess first.'] },
+              { type: 'online', mode: 'solo', minutes: 6, who: 'On your own, then the class', text: 'Read the short paragraph and guess the bold words. Then turn the cards and place your bets.', icq: ['Do you check the cards before or after you guess?', 'After — guess first.'] },
               { type: 'do', n: 1, who: 'pair', text: 'You will watch a short video called <b>“How to spot ‘greenwashing’ terms in fashion, food and cosmetics”</b> — a news segment on ABC News. Before you listen, check the meaning of these words and phrases. Guess, then turn the cards.' },
               {
                 type: 'text',
@@ -171,12 +171,12 @@
             title: 'Listening for gist',
             goal: 'Listen to the first 52 seconds and find the focus.',
             blocks: [
-              { type: 'zoom', mode: 'share', minutes: 5, who: 'Cameras on · listen only', text: 'Your teacher shares the video <b>with sound</b>. Do not play it on your own device at the same time — just listen.', steps: ['Predict (10 seconds).', 'Listen to <b>0:00–0:52</b> only.', 'Answer the Zoom poll, then write the focus.'] },
+              { type: 'online', mode: 'watch', minutes: 5, who: 'Cameras on · listen only', text: 'Your teacher shares the video <b>with sound</b>. Do not play it on your own device at the same time — just listen.', steps: ['Predict below (10 seconds).', 'Listen to <b>0:00–0:52</b> only.', 'Write the focus, then compare with your prediction.'] },
               { type: 'choose', id: 'a3-predict', title: 'Predict: the first 52 seconds are probably about …', options: ['how clothes are recycled', 'different types of consumers', 'new laws in Australia'] },
               { type: 'do', n: 1, who: 'alone', text: 'Listen to this section only (<b>0 – 0:52</b>). What is the focus of this part?' },
               { type: 'listening', source: 'ABC News (2023)', title: 'How to spot “greenwashing” terms in fashion, food and cosmetics', videoId: 'H5ZLVjSpMpU', audio: '', start: 0, clip: 'play 0:00–0:52 · speed 0.95', transcripts: [['abcgreen', 'Transcript']] },
               { type: 'fields', id: 'a3-f', fields: [{ id: 'a3-gist', label: 'The focus of this part is …', rows: 2 }] },
-              { type: 'teacher', text: '<b>Important:</b> play the video at custom speed <b>0.95</b>. You might adjust the speed to 0.85/0.9/0.95 depending on your class. On Zoom, tick <b>“Share sound”</b> (and “Optimise for video clip”) when you share the screen. Launch poll ① after the clip.' }
+              { type: 'teacher', text: '<b>Important:</b> play the video at custom speed <b>0.95</b>. You might adjust the speed to 0.85/0.9/0.95 depending on your class. When you share your screen, turn on <b>“Share sound”</b> (and “Optimise for video clip”). After the clip, ask who chose “different types of consumers” in the prediction.' }
             ],
             answers: { title: 'Sample answer (Teacher’s Book)', items: [['Focus', 'Different types of consumers. Those who are willing to pay more for sustainably produced products and those for whom the lower price point is the main consideration.']] }
           },
@@ -190,7 +190,7 @@
             title: 'Listening for detail / note taking',
             goal: 'Watch the whole video and take notes under five headings.',
             blocks: [
-              { type: 'zoom', mode: 'share', minutes: 10, who: 'Cameras on · mics off', text: 'Your teacher shares the <b>complete</b> video and pauses it two times. Keep this page next to Zoom and type your notes in the grid.' },
+              { type: 'online', mode: 'watch', minutes: 10, who: 'Cameras on · mics off', text: 'Your teacher shares the <b>complete</b> video and pauses it two times. Keep this page open next to the video call and type your notes in the grid.' },
               { type: 'figure', src: A + 'f-video-map.svg', size: 'wide', alt: 'A map of the video. 0:00 to 0:52: gist, listen only. Then the whole video, with pauses at 2:22 and 5:06 to organise your notes. The five note-taking headings: types of consumers; greenwashing in the fashion industry; regulatory responses; consumer related roles and actions; the value of sustainable branding.', caption: 'When to listen and when to organise your notes.' },
               {
                 type: 'squeeze',
@@ -226,7 +226,7 @@
             goal: 'Fill the gaps in your notes, then answer seven comprehension questions.',
             cowrite: true,
             blocks: [
-              { type: 'zoom', mode: 'breakout', minutes: 7, who: 'Pairs', text: 'Compare your notes in a breakout room. Add what you missed to the shared room table below — your partner sees it live.', steps: ['Open “Write together” and choose your room number.', 'Go heading by heading: what did you both write? What is missing?', 'Write one question for the second listening.'], icq: ['Where do you add the missing ideas?', 'In the shared room table.'] },
+              { type: 'online', mode: 'group', minutes: 7, who: 'Pairs', text: 'Compare your notes in your group room. Add what you missed to the shared table below — your partner sees it live.', steps: ['Open “Write together” and choose your group number.', 'Go heading by heading: what did you both write? What is missing?', 'Write one question for the second listening.'], icq: ['Where do you add the missing ideas?', 'In the shared table on this page.'] },
               {
                 type: 'steps',
                 items: [
@@ -243,7 +243,7 @@
                 columns: ['Heading', 'What we missed / added', 'Question for the 2nd listening'],
                 fixed: ['Types of consumers', 'Greenwashing in the fashion industry', 'Regulatory responses', 'Consumer related roles and actions', 'The value of sustainable branding']
               },
-              { type: 'zoom', mode: 'solo', minutes: 15, who: 'On your own', text: 'Back in the main room: answer Questions 1–7 on your own. Your teacher will run a Zoom poll for Question 6.' },
+              { type: 'online', mode: 'solo', minutes: 15, who: 'On your own', text: 'Back together: answer Questions 1–7 on your own. For Questions 6–7, bet your coins — how sure are you?' },
               {
                 type: 'quiz',
                 id: 'a5-q12',
@@ -275,7 +275,7 @@
                 ]
               },
               { type: 'tip', text: '<b>Word limits:</b> “good for the environment” is in the video, but it has <b>4 words</b>. In the assessment, an answer over the limit is wrong — even if the meaning is right.' },
-              { type: 'teacher', text: 'Launch poll ② for Question 6 and share the results — a split vote is a good moment to replay the sentence “I’m surprised there’s not more, to be honest”. Open the answers switch after the poll.' }
+              { type: 'teacher', text: 'Before you open the answers switch, ask for a show of hands on Question 6 — a split class is a good moment to replay the sentence “I’m surprised there’s not more, to be honest”.' }
             ],
             answers: {
               title: 'Answers',
@@ -300,7 +300,7 @@
             title: 'Language focus: Building an argument and persuasion',
             goal: 'Analyse how the speakers build an argument and persuade — and say it in a more academic way.',
             blocks: [
-              { type: 'zoom', mode: 'solo', minutes: 6, who: 'On your own', text: 'Read each video extract and its academic version. Tap “What changed?”. Then try the four questions.' },
+              { type: 'online', mode: 'solo', minutes: 6, who: 'On your own', text: 'Read each video extract and its academic version. Tap “What changed?”. Then try the four questions.' },
               { type: 'do', n: 1, who: 'alone', text: 'Analyse the examples of language used to build an argument and persuade. Remember: this was a <b>news interview</b> — spoken, informal language.' },
               {
                 type: 'pairs',
@@ -333,8 +333,8 @@
                   { q: 'You want to give a benefit of a solution for shoppers.', options: ['By doing this, consumers can …', 'There’s a rise in …', 'It really depends on …'], answer: 'By doing this, consumers can …', why: 'Explains the result for consumers.' }
                 ]
               },
-              { type: 'zoom', mode: 'chat', minutes: 2, who: 'Everyone', text: 'Chat waterfall: finish this sentence about fashion, then wait for “3, 2, 1 — send!”', steps: ['<b>“There’s a rise in …, however, we also see …”</b>'] },
-              { type: 'teacher', text: 'TB: 25 minutes for the Language focus — leave more time for “Language in use”. Draw attention to differences between spoken and written language, and point out the function of “As Andrew was saying” (referring to another speaker). In the waterfall, read out two or three sentences and praise accurate use of “however”.' }
+              { type: 'online', mode: 'post', minutes: 2, who: 'Everyone', text: 'In the <b>Class discussion</b> below, finish this sentence about fashion. Post it when the teacher says “3, 2, 1 — post!”', steps: ['<b>“There’s a rise in …, however, we also see …”</b>'] },
+              { type: 'teacher', text: 'TB: 25 minutes for the Language focus — leave more time for “Language in use”. Draw attention to differences between spoken and written language, and point out the function of “As Andrew was saying” (referring to another speaker). In the Class discussion, read out two or three sentences and praise accurate use of “however”.' }
             ]
           },
           /* ───────── a7 · Language in use (15) ───────── */
@@ -348,7 +348,7 @@
             goal: 'Discuss sustainable fashion using language from the video and the stems.',
             cowrite: true,
             blocks: [
-              { type: 'zoom', mode: 'breakout', minutes: 10, who: 'Groups of 3–4', text: 'In your breakout room, spin the wheel: you get a <b>topic</b> and a <b>stem</b>. Answer the topic question using that stem. Then the next person spins.', steps: ['Spin → speak for about 30 seconds.', 'The others ask one follow-up question.', 'At the end, post your group’s <b>best sentence</b> on the class wall.'], icq: ['What do you post on the class wall?', 'One sentence — the group’s best one.'] },
+              { type: 'online', mode: 'group', minutes: 10, who: 'Groups of 3–4', text: 'In your group room, spin the wheel: you get a <b>topic</b> and a <b>stem</b>. Answer the topic question using that stem. Then the next person spins.', steps: ['Spin → speak for about 30 seconds.', 'The others ask one follow-up question.', 'At the end, post your group’s <b>best sentence</b> in the Class discussion below.'], icq: ['What do you post in the Class discussion?', 'One sentence — the group’s best one.'] },
               { type: 'do', n: 1, who: 'group', text: 'Work in groups. Based on what you already know, and referring to the notes you’ve made so far on the topic, discuss the points below. Use a combination of exact language from the video and the sentence stems.' },
               {
                 type: 'cards',
@@ -390,7 +390,7 @@
                 ],
                 items: [{ task: 'My three sentences', rows: 5, placeholder: 'It’s important to consider … when designing sustainable solutions.', model: 'It’s important to consider the whole value chain when designing sustainable solutions — from materials to recycling. Brands are appealing to your emotions with green packaging, but in reality the product may not be sustainable. We need to have third party certification in order to hold companies accountable. By doing this, consumers can trust the claims they read.' }]
               },
-              { type: 'teacher', text: 'Visit each breakout room for about one minute and listen for the stems. Back in the main room, open the class wall and read two or three of the best sentences aloud.' }
+              { type: 'teacher', text: 'Visit each group room for about one minute and listen for the stems. Back together, open the Class discussion and read two or three of the best sentences aloud.' }
             ]
           },
           /* ───────── a8 · Criticality (30) ───────── */
@@ -404,7 +404,7 @@
             goal: 'Show flexibility while you discuss solutions and challenges for design for circularity.',
             cowrite: true,
             blocks: [
-              { type: 'zoom', mode: 'poll', minutes: 1, who: 'Everyone', text: 'Before we start: vote in the Zoom poll (or use the scale below). Do consumers have the most power to make fashion sustainable? Remember your answer — you vote again at the end.' },
+              { type: 'online', mode: 'vote', minutes: 1, who: 'Everyone', text: 'Before we start: vote on the scale below. Do consumers have the most power to make fashion sustainable? Remember your answer — you vote again at the end.' },
               {
                 type: 'scale',
                 id: 'a8-scale',
@@ -453,7 +453,6 @@
                   { label: 'Questioning assumptions', phrases: ['Is it possible that we are overlooking a key factor in this argument?', 'What assumptions underlie this claim, and are they valid in this context?'] }
                 ]
               },
-              { type: 'zoom', mode: 'annotate', minutes: 4, who: 'Everyone', text: 'Your teacher shares the diagram. Use <b>Annotate → Stamp</b> to put a ✓ on one solution you like and a ? on one challenge you find hard.' },
               { type: 'do', n: 1, who: 'group', text: '<b>Activity 1.</b> Look at the diagram below. What does it show?' },
               {
                 type: 'hotspot',
@@ -472,7 +471,7 @@
                   { x: 10, y: 27, label: '6', color: '#4c9a4a', title: 'Material suppliers', text: '<b>Solutions:</b> participation in material development · suppliers as partners.<br><b>Challenges:</b> lacking recyclable materials · missing transparency & lacking information · doubts of sharing information.' }
                 ]
               },
-              { type: 'zoom', mode: 'breakout', minutes: 15, who: 'Groups of 3–4 · one stakeholder each', text: 'Your teacher gives your room <b>one stakeholder</b>. Discuss the questions and fill in your row of the shared table. Every person says at least <b>one flexibility phrase</b>.', steps: ['Choose your stakeholder below.', 'Discuss questions 1–4.', 'Add your row: one solution, one challenge, one flexible sentence.'], icq: ['How many flexibility phrases does each person use?', 'At least one.'] },
+              { type: 'online', mode: 'group', minutes: 15, who: 'Groups of 3–4 · one stakeholder each', text: 'Your teacher gives your group <b>one stakeholder</b>. Discuss the questions and fill in your row of the shared table. Every person says at least <b>one flexibility phrase</b>.', steps: ['Choose your stakeholder below.', 'Discuss questions 1–4.', 'Add your row: one solution, one challenge, one flexible sentence.'], icq: ['How many flexibility phrases does each person use?', 'At least one.'] },
               { type: 'do', n: 2, who: 'group', text: '<b>Activity 2.</b> Refer to the information in this diagram as you discuss the questions below. The focus is on <b>showing flexibility</b>, while engaging critically with the topic. Your teacher may give your group <b>one stakeholder</b>.' },
               { type: 'choose', id: 'a8-stake', title: 'Our stakeholder', options: ['Fashion brands / designers', 'User / consumer', 'Policy', 'Textile collection & sorting', 'Fibre manufacturers', 'Material suppliers'] },
               {
@@ -493,7 +492,7 @@
                 columns: ['Stakeholder', 'A solution', 'A challenge', 'Our flexible sentence'],
                 fixed: ['Fashion brands / designers', 'User / consumer', 'Policy', 'Textile collection & sorting', 'Fibre manufacturers', 'Material suppliers']
               },
-              { type: 'zoom', mode: 'chat', minutes: 3, who: 'Everyone', text: 'Back in the main room: vote again, then a chat waterfall. Complete the sentence and send it on “3, 2, 1”.', steps: ['<b>“Initially, I thought …, but after listening to …, I …”</b>'] },
+              { type: 'online', mode: 'post', minutes: 3, who: 'Everyone', text: 'Back together: vote again on the scale below, then complete the sentence in the <b>Class discussion</b>. Post it on “3, 2, 1”.', steps: ['<b>“Initially, I thought …, but after listening to …, I …”</b>'] },
               {
                 type: 'scale',
                 id: 'a8-scale2',
@@ -502,7 +501,7 @@
                 ends: ['Strongly disagree', 'Strongly agree']
               },
               { type: 'fields', id: 'a8-f', fields: [{ id: 'a8-change', label: 'Did your view change after the discussion? Use one flexibility phrase.', rows: 2, placeholder: 'Initially, I thought …, but after listening to …, I …' }] },
-              { type: 'teacher', text: 'The focus is for students to see that for each stakeholder there are possible solutions, but almost the same number of, if not more, challenges. Students should express flexibility / acknowledge the challenges using the language provided. You may wish to assign only <b>one section</b> of the diagram per group (e.g. material suppliers, fashion brands and designers, users/consumers). The Circular Economy is covered in more detail in Week 8. <br><b>Zoom:</b> run poll ③ before and after, and share both results — the change is the point. Short of time? Skip the annotate step.' }
+              { type: 'teacher', text: 'The focus is for students to see that for each stakeholder there are possible solutions, but almost the same number of, if not more, challenges. Students should express flexibility / acknowledge the challenges using the language provided. You may wish to assign only <b>one section</b> of the diagram per group (e.g. material suppliers, fashion brands and designers, users/consumers). The Circular Economy is covered in more detail in Week 8. <br><b>Online:</b> ask students to compare their two scale positions (before / after) — the change is the point.' }
             ],
             answers: {
               title: 'Answer (Teacher’s Book)',
@@ -511,7 +510,7 @@
           }
         ]
       },
-      /* ═══════════════════════════════ 5A MEDIATION (online, Zoom) ═══════════════════════════════ */
+      /* ═══════════════════════════════ 5A MEDIATION (online) ═══════════════════════════════ */
       {
         id: 'mediation',
         number: '02',
@@ -532,7 +531,7 @@
             title: 'Recap · Activity 1 Revising Key Concepts',
             goal: 'Explain eight key concepts in your own words.',
             blocks: [
-              { type: 'zoom', mode: 'breakout', minutes: 8, who: 'Pairs · A and B', text: 'A guessing game in a breakout room. Open only <b>your</b> tab — do not look at your partner’s words!', steps: ['Student A explains a word without saying it. B guesses.', 'Swap after each word.', 'No notes — explain from memory.'], icq: ['Can you say the word on your card?', 'No — explain it, your partner guesses.'] },
+              { type: 'online', mode: 'group', minutes: 8, who: 'Pairs · A and B', text: 'A guessing game in your group room. Open only <b>your</b> tab — do not look at your partner’s words!', steps: ['Student A explains a word without saying it. B guesses.', 'Swap after each word.', 'No notes — explain from memory.'], icq: ['Can you say the word on your card?', 'No — explain it, your partner guesses.'] },
               { type: 'do', n: 1, who: 'pair', text: '<b>Student A</b> — in your own words, explain the words on your list to Student B. Go into as much detail as you can remember. Student B tries to guess the word. Then Student B repeats the process. <b>Try not to read from your notes.</b>' },
               {
                 type: 'tabs',
@@ -550,7 +549,7 @@
                   { label: 'Context', phrases: ['We read about it in …', 'The EU wants to introduce it so that …'] }
                 ]
               },
-              { type: 'teacher', text: 'Recap = 25 min in the TB (b1 + b2). Depending on how you’re going with time, you may wish to skip this activity. On Zoom, number the pairs and tell each room who is A (first name alphabetically).' }
+              { type: 'teacher', text: 'Recap = 25 min in the TB (b1 + b2). Depending on how you’re going with time, you may wish to skip this activity. Number the pairs and tell each pair who is A (first name alphabetically).' }
             ]
           },
           {
@@ -562,7 +561,7 @@
             title: 'Activity 2 Revising Academic Skills',
             goal: 'Match the key steps for effective synthesis with their explanations.',
             blocks: [
-              { type: 'zoom', mode: 'main', minutes: 4, who: 'Everyone', text: 'Main room. Look at the picture: what is the difference between a <b>summary</b> and a <b>synthesis</b>? Unmute and tell us one difference.' },
+              { type: 'online', mode: 'main', minutes: 4, who: 'Everyone', text: 'All together. Look at the picture: what is the difference between a <b>summary</b> and a <b>synthesis</b>? Unmute and tell us one difference — or post it in the Class discussion below.' },
               { type: 'figure', src: A + 'f-synthesis.svg', size: 'wide', alt: 'Summary versus synthesis. A summary: three separate boxes, “A says…”, “B says…”, “C says…”, with no links and no position. A synthesis: three threads from A, B and C join into one paragraph that links the ideas (both, however, taken together) and ends with your position.', caption: 'A summary lists sources. A synthesis connects them — and adds your position.' },
               {
                 type: 'key',
@@ -586,7 +585,7 @@
                 ],
                 check: { q: 'Which column shows how the sources relate to each other?', a: 'The synthesis column — it uses linking language (both, is supported by, taken together) and adds the writer’s position.' }
               },
-              { type: 'zoom', mode: 'solo', minutes: 6, who: 'On your own', text: 'Match the eight steps on your own. Then check with the answers your teacher shows.' },
+              { type: 'online', mode: 'solo', minutes: 6, who: 'On your own', text: 'Match the eight steps on your own. Then check with the answers your teacher shows.' },
               {
                 type: 'match',
                 id: 'b2-match',
@@ -627,7 +626,7 @@
             title: 'Reading for gist',
             goal: 'Read Text C once only and answer two questions.',
             blocks: [
-              { type: 'zoom', mode: 'solo', minutes: 10, who: 'Cameras on · mics off', text: 'Read Text C <b>once only</b> — your teacher will tell you when time is up. Then answer the two questions.' },
+              { type: 'online', mode: 'solo', minutes: 10, who: 'Cameras on · mics off', text: 'Read Text C <b>once only</b> — your teacher will tell you when time is up. Then answer the two questions.' },
               { type: 'do', n: 1, who: 'alone', text: 'Read the text <b>once only</b> and answer these questions.' },
               { type: 'sources', ids: ['adamk'] },
               {
@@ -651,11 +650,11 @@
             title: 'Reading for detail / note-taking',
             goal: 'Read Text C again and take notes in three columns.',
             blocks: [
-              { type: 'zoom', mode: 'solo', minutes: 20, who: 'On your own · raise your hand if stuck', text: 'Read Text C again and fill in the grid. Keep the text and this page side by side. If a word stops you, raise your hand — your teacher can help you in a quick private chat.' },
+              { type: 'online', mode: 'solo', minutes: 20, who: 'On your own · raise your hand if stuck', text: 'Read Text C again and fill in the grid. Keep the text and this page side by side. If a word stops you, raise your hand on the page or ask in the Class discussion below.' },
               { type: 'do', n: 1, who: 'alone', text: 'Read the text again and take notes in the note-taking grid.' },
               { type: 'sources', ids: ['adamk'] },
               { type: 'table', id: 'b4-tab', title: 'Note-taking grid · Text C', columns: ['Environmental and Social Impact of the Fashion Industry', 'Sustainable Practices / Greenwashing', 'Consumer Behavior and Regulation'], rows: 5 },
-              { type: 'teacher', text: 'Optional on Zoom: after 15 minutes, put students in pairs for 3 minutes to compare one column each, then show the possible notes.' }
+              { type: 'teacher', text: 'Optional: after 15 minutes, put students in pairs for 3 minutes to compare one column each, then show the possible notes.' }
             ],
             answers: {
               title: 'Possible notes (Teacher’s Book)',
@@ -675,7 +674,7 @@
             title: 'Building understanding across texts',
             goal: 'Find which ideas come from which texts — then draw conclusions.',
             blocks: [
-              { type: 'zoom', mode: 'solo', minutes: 10, who: 'On your own, then the class', text: 'Answer Questions 1–7 on your own. Then, in the main room, your teacher checks the answers on the Venn diagram.' },
+              { type: 'online', mode: 'solo', minutes: 10, who: 'On your own, then the class', text: 'Answer Questions 1–7 on your own. Then, all together, your teacher checks the answers on the Venn diagram.' },
               {
                 type: 'key',
                 title: 'Three sources',
@@ -728,7 +727,7 @@
             goal: 'Use ideas from all three texts to support your position in a short discussion.',
             cowrite: true,
             blocks: [
-              { type: 'zoom', mode: 'solo', minutes: 10, who: 'Prepare on your own', text: 'Choose <b>one</b> question, mark your stance and plan your synthesis. The lights show when you cite a source and link ideas.' },
+              { type: 'online', mode: 'solo', minutes: 10, who: 'Prepare on your own', text: 'Choose <b>one</b> question, mark your stance and plan your synthesis. The lights show when you cite a source and link ideas.' },
               { type: 'do', n: 1, who: 'alone', text: 'Drawing on the ideas presented in the three texts, you will have a short discussion about sustainability challenges and consumer behaviour in the fashion industry. Choose <b>one</b> of the two questions. <b>Prepare (10 minutes).</b>' },
               {
                 type: 'cards',
@@ -785,9 +784,9 @@
                 ],
                 items: [{ task: 'My main point', rows: 5, placeholder: 'Both Giraldi et al. (2024) and Adamkiewicz et al. (2022) point out that …', model: 'Both Giraldi et al. (2024) and Adamkiewicz et al. (2022) point out that the fashion industry causes a large share of emissions and waste. However, the ABC report highlights that many green claims are vague, and Adamkiewicz et al. (2022) show that brands often exaggerate their efforts. Taken together, these sources suggest that consumers cannot do it alone, so in my view, stronger regulation and certification are needed.' }]
               },
-              { type: 'zoom', mode: 'breakout', minutes: 10, who: 'Groups of 3–4', text: 'Discuss in a breakout room. Take a role — then swap so everyone speaks.', steps: ['<b>Speaker:</b> gives a stance with evidence from at least two sources.', '<b>Responder:</b> starts with “As … was saying, …” or “Building on what … said, …”.', '<b>Timekeeper:</b> 2 minutes per speaker, and notes which sources were used.'], icq: ['How many sources does each speaker use?', 'At least two.'] },
+              { type: 'online', mode: 'group', minutes: 10, who: 'Groups of 3–4', text: 'Discuss in your group room. Take a role — then swap so everyone speaks.', steps: ['<b>Speaker:</b> gives a stance with evidence from at least two sources.', '<b>Responder:</b> starts with “As … was saying, …” or “Building on what … said, …”.', '<b>Timekeeper:</b> 2 minutes per speaker, and notes which sources were used.'], icq: ['How many sources does each speaker use?', 'At least two.'] },
               { type: 'do', n: 2, who: 'group', text: '<b>Discuss (10 minutes)</b> in small groups. Each person gives their stance with evidence from at least <b>two sources</b>. Respond to each other’s ideas.' },
-              { type: 'teacher', text: 'Students already have notes and have just answered questions across all three texts. Suggestion: 10 min prep and 10 min discussion. On Zoom, broadcast a message to all rooms at the halfway point (“Swap roles now”). The synthesis builder is optional for stronger groups.' }
+              { type: 'teacher', text: 'Students already have notes and have just answered questions across all three texts. Suggestion: 10 min prep and 10 min discussion. At the halfway point, send a message to all groups (“Swap roles now”). The synthesis builder is optional for stronger groups.' }
             ]
           }
         ]
