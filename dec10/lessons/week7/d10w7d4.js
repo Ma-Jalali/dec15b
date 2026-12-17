@@ -4,7 +4,7 @@
    Texts: ABC News (2023) transcript "abcgreen" (Text B), Giraldi et al. (2024) "giraldi" (Text A), Adamkiewicz et al. (2022) "adamk" (Text C)
    in sources.js — never changed here. The TB "after class" Yoodli sign-up (5A) was moved to Monday, because Tuesday's 10A uses it.
    Answers the Teacher's Book does not give are marked "Suggested".
-   4A and 5A: students share ideas on the page (Class discussion under each activity, Write together, shared tables, scales). Activity ids are the keys of saved work — never rename them. */
+   4A and 5A: students share ideas on the page (Class discussion under each activity, Write together, shared tables) and in live class votes (type 'vote', js/wall.js) and sorting puzzles. Activity ids are the keys of saved work — never rename them. */
 (function () {
   const A = 'dec10/assets/week7/';
   const BOTH = ['Text A', 'Text B', 'Text C', 'Texts A & B', 'Texts A & C', 'Texts B & C', 'Texts A, B & C'];
@@ -81,7 +81,7 @@
                   ]
                 }]
               },
-              { type: 'choose', id: 'a1-pick', title: 'Our action point', options: ['1 Design requirements', '2 Digital Product Passport', '3 Overproduction', '4 Microplastics', '5 Greenwashing', '6 Circular business models'] },
+              { type: 'vote', id: 'a1-vote', title: 'Your pick', question: 'Which action could make the <b>biggest difference</b>?', options: ['1 · Design for a longer life', '2 · Clearer information and a Digital Product Passport', '3 · Stop overproduction and destruction', '4 · Microplastics', '5 · Tackle greenwashing', '6 · Circular business models (reuse and repair)'], note: 'Then tell your partner why.' },
               {
                 type: 'talk',
                 title: 'Questions to guide your discussion',
@@ -103,7 +103,7 @@
               { type: 'do', n: 2, who: 'class', text: 'Share your ideas with the rest of the class.' },
               { type: 'do', n: 3, who: 'class', text: 'Post one idea in the <b>Class discussion</b> below: <b>action number + one barrier</b> (e.g. “3 – brands want to protect exclusivity”). Then reply or react to two classmates’ ideas.' },
               { type: 'teacher', text: 'If students are struggling to think of examples, share the examples of <b>Burberry and Gucci</b> being caught and fined for burning unsold stock. They did this to ensure ‘exclusivity’ and ‘quality’ of their brand name (action 3).' },
-              { type: 'teacher', text: '<b>Before class:</b> open the lesson with “Come to this page”; turn on the answers switch only when you check. Students share everything <b>on the page</b>, not in the video-call chat: the <b>Class discussion</b> under each activity (post, reply, react), <b>Write together</b> and the shared tables for group work, and the on-page choices and scales for votes (a3 prediction, a5 bets, a8 before/after scales). <br>Groups: pairs for a1/a5, groups of 3–4 for a7/a8; give each group a number so they choose it in “Write together”.' }
+              { type: 'teacher', text: '<b>Before class:</b> open the lesson with “Come to this page”; turn on the answers switch only when you check. Groups: pairs for a1/a5, groups of 3–4 for a7/a8. <br><b>Live votes</b> (a1, a3, a5, a7, a8, b6): the class result appears as soon as students vote, with their initials. You see the result without voting, and “Clear the votes” starts a poll again.' }
             ]
           },
           /* ───────── a2 · Vocabulary (10) ───────── */
@@ -159,11 +159,11 @@
             title: 'Listening for gist',
             goal: 'Listen to the first 52 seconds and find the focus.',
             blocks: [
-              { type: 'choose', id: 'a3-predict', title: 'Predict: the first 52 seconds are probably about …', options: ['how clothes are recycled', 'different types of consumers', 'new laws in Australia'] },
+              { type: 'vote', id: 'a3-vote', title: 'Predict', question: 'The first 52 seconds are probably about …', options: ['how clothes are recycled', 'different types of consumers', 'new laws in Australia'], note: 'Then listen and find out.' },
               { type: 'do', n: 1, who: 'alone', text: 'Listen to this section only (<b>0 – 0:52</b>). What is the focus of this part?' },
               { type: 'listening', source: 'ABC News (2023)', title: 'How to spot “greenwashing” terms in fashion, food and cosmetics', videoId: 'H5ZLVjSpMpU', audio: '', start: 0, clip: 'play 0:00–0:52 · speed 0.95', transcripts: [['abcgreen', 'Transcript']] },
               { type: 'fields', id: 'a3-f', fields: [{ id: 'a3-gist', label: 'The focus of this part is …', rows: 2 }] },
-              { type: 'teacher', text: '<b>Important:</b> play the video at custom speed <b>0.95</b>. You might adjust the speed to 0.85/0.9/0.95 depending on your class. After the clip, ask who chose “different types of consumers” in the prediction.' }
+              { type: 'teacher', text: '<b>Important:</b> play the video at custom speed <b>0.95</b>. You might adjust the speed to 0.85/0.9/0.95 depending on your class. After the clip, look at the class vote: who predicted “different types of consumers”?' }
             ],
             answers: { title: 'Sample answer (Teacher’s Book)', items: [['Focus', 'Different types of consumers. Those who are willing to pay more for sustainably produced products and those for whom the lower price point is the main consideration.']] }
           },
@@ -248,6 +248,7 @@
                   { q: '(5) products made from ______', accept: ['recycled materials'], model: 'recycled materials' }
                 ]
               },
+              { type: 'vote', id: 'a5-vote6', title: 'Class vote · Question 6 first', question: 'In discussing current regulations, Andrew expresses …', options: ['cautious optimism', 'concerns about costs', 'frustration and disbelief', 'lack of hope'], note: 'Then answer Questions 6–7 below.' },
               {
                 type: 'quiz',
                 id: 'a5-q67',
@@ -271,7 +272,7 @@
                 ]
               },
               { type: 'do', n: 1, who: 'class', text: 'Have you seen a green claim on clothes, food or cosmetics? Post it in the <b>Class discussion</b> below and say: is it vague or specific? Your classmates vote with a reaction.' },
-              { type: 'teacher', text: 'Before you open the answers switch, ask for a show of hands on Question 6 — a split class is a good moment to replay the sentence “I’m surprised there’s not more, to be honest”. The greenwashing detective is a quick extra: skip it if time is short.' }
+              { type: 'teacher', text: 'Before you open the answers switch, look at the class vote on Question 6 — a split class is a good moment to replay the sentence “I’m surprised there’s not more, to be honest”. The greenwashing detective is a quick extra: skip it if time is short.' }
             ],
             answers: {
               title: 'Answers',
@@ -318,6 +319,25 @@
                 ]
               },
               {
+                type: 'sort',
+                id: 'a6-sort',
+                title: 'Quick puzzle · argument or persuasion?',
+                hint: 'Drag (or tap) each stem into the right box. Then check.',
+                buckets: [{ label: 'Building an argument' }, { label: 'Persuasion' }],
+                items: [
+                  { text: 'They are appealing to your …, but in reality …', answer: 1 },
+                  { text: 'It really depends on …', answer: 0 },
+                  { text: 'We need to … in order to …', answer: 1 },
+                  { text: 'It’s important to consider … when …', answer: 0 },
+                  { text: 'The best way to ensure … is to …', answer: 1 },
+                  { text: 'There’s a rise in …, however, we also see …', answer: 0 },
+                  { text: 'By doing this, consumers can …', answer: 1 },
+                  { text: 'We know that …, but at the same time …', answer: 0 },
+                  { text: 'It’s crucial for consumers to … if they want to …', answer: 1 },
+                  { text: 'Specific examples of this include …', answer: 0 }
+                ]
+              },
+              {
                 type: 'quiz',
                 id: 'a6-q',
                 title: 'Which stem fits?',
@@ -353,6 +373,7 @@
                   { label: 'Corporate Responsibility', text: 'What could companies do to ensure sustainability in their supply chains? What can governments or consumers do to encourage this responsibility?' }
                 ]
               },
+              { type: 'vote', id: 'a7-vote', title: 'Quick vote', question: 'Which greenwashing trick fools shoppers <b>most often</b>?', options: ['vague words like “eco-friendly” or “natural”', 'green packaging and nature pictures', 'a small “eco” collection in a big fast-fashion brand', 'labels and certificates with no clear proof'], note: 'Defend your choice in your group.' },
               {
                 type: 'spinner',
                 id: 'a7-spin',
@@ -399,13 +420,7 @@
             goal: 'Show flexibility while you discuss solutions and challenges for design for circularity.',
             cowrite: true,
             blocks: [
-              {
-                type: 'scale',
-                id: 'a8-scale',
-                title: 'Before the discussion',
-                statement: 'Consumers have the most power to make fashion sustainable.',
-                ends: ['Strongly disagree', 'Strongly agree']
-              },
+              { type: 'vote', id: 'a8-before', title: 'Before the discussion', question: 'Who has the <b>most power</b> to make fashion sustainable?', options: ['consumers', 'fashion brands and designers', 'governments (policy)', 'recyclers and manufacturers'], note: 'You will vote again at the end.' },
               {
                 type: 'key',
                 title: 'Flexibility',
@@ -426,16 +441,19 @@
                 ]
               },
               {
-                type: 'rule',
-                title: 'Rigid → flexible',
-                explain: 'A flexible speaker still has a view — but shows they have <b>listened</b>, <b>weighed the evidence</b> and are <b>open to change</b>.',
-                cols: ['Rigid', 'Flexible'],
-                pairs: [
-                  ['Consumers are to blame. Full stop.', 'While one might argue that consumers are to blame, it is also worth considering that they often lack information.'],
-                  ['Brands will never change.', 'It could be argued that brands are slow to change, but there appears to be evidence suggesting some are trying.'],
-                  ['I don’t agree with you.', 'Initially, I thought regulation was enough, but after listening to you, I might reconsider my position.']
-                ],
-                check: { q: 'What do the flexible sentences have that the rigid ones do not?', a: 'They acknowledge another view, hedge (could, might, appears) and show the speaker is open to changing their mind.' }
+                type: 'sort',
+                id: 'a8-sort',
+                title: 'Quick puzzle · rigid or flexible?',
+                hint: 'Drag (or tap) each sentence into the right box. Then check.',
+                buckets: [{ label: 'Rigid' }, { label: 'Flexible' }],
+                items: [
+                  { text: 'It could be argued that recycling helps, but it may not be enough on its own.', answer: 1, why: 'Hedging: could, may.' },
+                  { text: 'Recycling is the only answer.', answer: 0, why: 'No other view, no hedging.' },
+                  { text: 'Although initially it seems shoppers don’t care, upon further consideration many simply lack information.', answer: 1, why: 'Open to revision.' },
+                  { text: 'Shoppers just don’t care. End of story.', answer: 0, why: 'Closed: “end of story”.' },
+                  { text: 'Is it possible that we are overlooking a key factor in this argument?', answer: 1, why: 'Questioning assumptions.' },
+                  { text: 'Regulation never works.', answer: 0, why: '“Never” leaves no room for evidence.' }
+                ]
               },
               {
                 type: 'language',
@@ -468,6 +486,7 @@
               { type: 'tip', text: 'Every person in your group uses at least <b>one flexibility phrase</b>. Then add your group’s row to the class table below: one solution, one challenge and one flexible sentence.' },
               { type: 'do', n: 2, who: 'group', text: '<b>Activity 2.</b> Refer to the information in this diagram as you discuss the questions below. The focus is on <b>showing flexibility</b>, while engaging critically with the topic. Your teacher may give your group <b>one stakeholder</b>.' },
               { type: 'choose', id: 'a8-stake', title: 'Our stakeholder', options: ['Fashion brands / designers', 'User / consumer', 'Policy', 'Textile collection & sorting', 'Fibre manufacturers', 'Material suppliers'] },
+              { type: 'vote', id: 'a8-barriers', title: 'Class vote', question: 'Which stakeholder faces the <b>most barriers</b>?', options: ['Fashion brands / designers', 'User / consumer', 'Policy', 'Textile collection & sorting', 'Fibre manufacturers', 'Material suppliers'], note: 'Use the diagram to explain your vote.' },
               {
                 type: 'talk',
                 title: 'Discuss',
@@ -486,16 +505,10 @@
                 columns: ['Stakeholder', 'A solution', 'A challenge', 'Our flexible sentence'],
                 fixed: ['Fashion brands / designers', 'User / consumer', 'Policy', 'Textile collection & sorting', 'Fibre manufacturers', 'Material suppliers']
               },
-              { type: 'do', n: 3, who: 'class', text: 'Vote again on the scale below. Then post in the <b>Class discussion</b>: <b>“Initially, I thought …, but after listening to …, I …”</b>' },
-              {
-                type: 'scale',
-                id: 'a8-scale2',
-                title: 'After the discussion',
-                statement: 'Consumers have the most power to make fashion sustainable.',
-                ends: ['Strongly disagree', 'Strongly agree']
-              },
+              { type: 'do', n: 3, who: 'class', text: 'Vote again below — has the class changed its mind? Then post in the <b>Class discussion</b>: <b>“Initially, I thought …, but after listening to …, I …”</b>' },
+              { type: 'vote', id: 'a8-after', title: 'After the discussion', question: 'Who has the <b>most power</b> to make fashion sustainable?', options: ['consumers', 'fashion brands and designers', 'governments (policy)', 'recyclers and manufacturers'], note: 'Compare with the class vote at the start.' },
               { type: 'fields', id: 'a8-f', fields: [{ id: 'a8-change', label: 'Did your view change after the discussion? Use one flexibility phrase.', rows: 2, placeholder: 'Initially, I thought …, but after listening to …, I …' }] },
-              { type: 'teacher', text: 'The focus is for students to see that for each stakeholder there are possible solutions, but almost the same number of, if not more, challenges. Students should express flexibility / acknowledge the challenges using the language provided. You may wish to assign only <b>one section</b> of the diagram per group (e.g. material suppliers, fashion brands and designers, users/consumers). The Circular Economy is covered in more detail in Week 8. <br>Ask students to compare their two scale positions (before / after) — the change is the point.' }
+              { type: 'teacher', text: 'The focus is for students to see that for each stakeholder there are possible solutions, but almost the same number of, if not more, challenges. Students should express flexibility / acknowledge the challenges using the language provided. You may wish to assign only <b>one section</b> of the diagram per group (e.g. material suppliers, fashion brands and designers, users/consumers). The Circular Economy is covered in more detail in Week 8. <br>Compare the two class votes (before / after) — the change is the point. Ask one student who changed their vote to explain why.' }
             ],
             answers: {
               title: 'Answer (Teacher’s Book)',
@@ -567,16 +580,19 @@
                 ]
               },
               {
-                type: 'rule',
-                title: 'Summary → synthesis',
-                explain: 'The same ideas — but the synthesis <b>links</b> the sources and <b>adds a position</b>.',
-                cols: ['Summary', 'Synthesis'],
-                pairs: [
-                  ['Text A says fashion causes emissions and waste. Text C says fashion causes emissions and waste.', '<b>Both</b> Text A and Text C show that the fashion industry causes a large share of emissions and waste.'],
-                  ['Text B talks about vague terms. Text C talks about greenwashing.', 'Text B’s warning about vague terms <b>is supported by</b> Text C, which shows how brands exaggerate their claims.'],
-                  ['That is what the three texts say.', '<b>Taken together</b>, these sources suggest that stronger regulation is needed, <b>so in my view</b> …']
-                ],
-                check: { q: 'Which column shows how the sources relate to each other?', a: 'The synthesis column — it uses linking language (both, is supported by, taken together) and adds the writer’s position.' }
+                type: 'sort',
+                id: 'b2-sort',
+                title: 'Quick puzzle · summary or synthesis?',
+                hint: 'Drag (or tap) each sentence into the right box. Tip: a synthesis <b>links</b> sources and <b>adds a position</b>.',
+                buckets: [{ label: 'Summary' }, { label: 'Synthesis' }],
+                items: [
+                  { text: 'Both Text A and Text C show that the fashion industry causes a large share of emissions and waste.', answer: 1, why: '“Both” links two sources.' },
+                  { text: 'Text A says fashion causes emissions and waste.', answer: 0, why: 'One source, no link.' },
+                  { text: 'Text B’s warning about vague terms is supported by Text C, which shows how brands exaggerate their claims.', answer: 1, why: '“is supported by” connects the sources.' },
+                  { text: 'Text B talks about vague terms.', answer: 0, why: 'Reports one source only.' },
+                  { text: 'Text C says that brands exaggerate their claims.', answer: 0, why: 'One source, no position.' },
+                  { text: 'Taken together, these sources suggest that stronger regulation is needed, so in my view …', answer: 1, why: 'Links all sources and adds a position.' }
+                ]
               },
               {
                 type: 'match',
@@ -735,13 +751,7 @@
                   { who: 'alone', text: 'Reflect on the role of regulations and certifications in promoting genuine sustainability.' }
                 ]
               },
-              {
-                type: 'scale',
-                id: 'b6-stance',
-                title: 'My stance',
-                statement: 'Current sustainable practices in the fashion industry are effective.',
-                ends: ['Not at all effective', 'Very effective']
-              },
+              { type: 'vote', id: 'b6-vote', title: 'My stance', question: 'How effective are current sustainable practices in the fashion industry?', options: ['very effective', 'partly effective', 'not very effective', 'not at all effective'], note: 'In your group, start with someone who voted differently from you.' },
               {
                 type: 'table',
                 id: 'b6-tab',

@@ -297,11 +297,62 @@ window.createDEC15Wall = function ({ getCloud, lessonId, esc, toast, icon, signI
     document.querySelectorAll('[data-wall-count]').forEach(el => { const n = count(el.dataset.wallCount); el.textContent = cloud()?.user && n ? n : ''; });
     document.querySelectorAll('[data-wall-peek]').forEach(el => { el.innerHTML = peekHTML(el.dataset.wallPeek); });
     document.querySelectorAll('[data-wall-mini]').forEach(el => { el.innerHTML = miniHTML(el.dataset.wallMini); });
+    paintVotes();
     if (key && !document.contains(act)) { const t = document.querySelector(`[data-wall-draft="${CSS.escape(key)}"]`); if (t) { t.focus(); t.setSelectionRange(...sel); } }
   }
   function paintStats() { document.querySelectorAll('[data-wall-stats]').forEach(el => { el.innerHTML = statsHTML(el.dataset.wallStats); }); document.querySelectorAll('[data-wall-mini]').forEach(el => { el.innerHTML = miniHTML(el.dataset.wallMini); }); paintWho(); }
   document.addEventListener('dec15:presence', paintStats);
   document.addEventListener('dec15:counts', paintStats);
+
+  /* ───────── live class votes (v9.21) ─────────
+     { type: 'vote', id, title?, question, options: ['…', …], note? }
+     Everyone taps one answer; the class result appears as bars that move live, with the voters' initials.
+     A vote is a wall post in thread 'vote:<id>' (body = the option number), so it uses the class discussion's
+     storage and Realtime and never shows in a discussion. Voting again replaces your vote. Students see the
+     result after they vote; the teacher always sees it, is not counted, and can clear the votes. */
+  const VT = id => 'vote:' + id, voteDefs = {};
+  function tally(b) {
+    const by = new Map();
+    posts.forEach(p => { if (p.thread === VT(b.id) && !p.parent_id && p.author_role !== 'teacher') by.set(p.user_id, p); });
+    const counts = b.options.map(() => 0), who = b.options.map(() => []);
+    by.forEach(p => { const k = Number(p.body); if (counts[k] != null) { counts[k]++; who[k].push(p); } });
+    const mine = by.get(me()), total = [...by.values()].filter(p => counts[Number(p.body)] != null).length;
+    return { counts, who, total, mine: mine ? Number(mine.body) : -1 };
+  }
+  function voteInner(b) {
+    const signedIn = !!cloud()?.user, t = tally(b), show = isTeacher() || t.mine >= 0, top = Math.max(0, ...t.counts);
+    return `<div class="vt-head"><span class="vt-live">${G.dot}Live class vote</span>${b.title ? `<h3>${b.title}</h3>` : ''}</div>
+    <p class="vt-q">${b.question}</p>
+    <div class="vt-opts${show ? ' is-shown' : ''}" role="radiogroup" aria-label="${esc(String(b.question).replace(/<[^>]+>/g, ''))}">${b.options.map((o, k) => {
+      const n = t.counts[k], pc = t.total ? Math.round(n / t.total * 100) : 0, lead = show && n && n === top;
+      return `<button type="button" role="radio" aria-checked="${t.mine === k}" class="vt-opt${t.mine === k ? ' is-mine' : ''}${lead ? ' is-lead' : ''}" data-vt="${esc(b.id)}" data-vt-opt="${k}" style="--p:${show ? pc : 0}%;--h:${(k * 67 + 170) % 360}">
+        <span class="vt-bar" aria-hidden="true"></span>
+        ${(m => `<span class="vt-l">${m ? m[1] : String.fromCharCode(65 + k)}</span><span class="vt-t">${m ? o.slice(m[0].length) : o}</span>`)(/^(\d+)\s*·\s*/.exec(o))}
+        ${show ? `<span class="vt-who" aria-hidden="true">${t.who[k].slice(0, 5).map(p => avatar(p, ' vt-av')).join('')}${t.who[k].length > 5 ? `<i>+${t.who[k].length - 5}</i>` : ''}</span><b class="vt-n">${pc}%<small>${n}</small></b>` : ''}
+      </button>`; }).join('')}</div>
+    <p class="vt-foot"><span>${!signedIn ? 'Sign in to vote and see the class result.' : status !== 'ready' ? 'Loading the class result…' : show ? `<b>${t.total}</b> ${t.total === 1 ? 'vote' : 'votes'} so far${t.mine >= 0 ? ' · tap another answer to change your vote' : ''}${b.note ? ` · ${b.note}` : ''}` : `Tap your answer to see what the class thinks.${b.note ? ` ${b.note}` : ''}`}</span>
+    ${isTeacher() && t.total ? `<button type="button" class="btn-quiet btn-sm vt-clear" data-vt-clear="${esc(b.id)}">Clear the votes</button>` : ''}</p>`;
+  }
+  function voteHTML(b) { voteDefs[b.id] = b; return `<section class="block vote" data-vote="${esc(b.id)}" aria-live="polite">${voteInner(b)}</section>`; }
+  const paintVotes = () => document.querySelectorAll('[data-vote]').forEach(el => { const b = voteDefs[el.dataset.vote]; if (b) el.innerHTML = voteInner(b); });
+  async function castVote(id, k) {
+    const c = db(); if (!c) { signIn(); return; }
+    if (isTeacher()) { toast('Teachers see the result but are not counted.'); return; }
+    const old = posts.filter(p => p.thread === VT(id) && p.user_id === me());
+    if (old.length === 1 && old[0].body === String(k)) return;
+    posts = posts.filter(p => !(p.thread === VT(id) && p.user_id === me())).concat({ id: 'vote-tmp', thread: VT(id), user_id: me(), author_name: cloud()?.profile?.full_name || '', author_avatar: cloud()?.profile?.avatar_url || '', author_role: 'student', body: String(k), created_at: new Date().toISOString() });
+    paintVotes();
+    if (old.length) await c.from('wall_posts').delete().in('id', old.map(p => p.id));
+    const { error } = await c.from('wall_posts').insert({ lesson_id: lessonId, thread: VT(id), body: String(k), label: 'vote' });
+    if (error) { console.warn(error); toast('Sorry — your vote was not saved. Check your internet.'); }
+    load();
+  }
+  async function clearVotes(id) {
+    const c = db(); if (!c || !isTeacher() || !confirm('Clear every vote in this poll?')) return;
+    const ids = posts.filter(p => p.thread === VT(id)).map(p => p.id);
+    if (ids.length) { const { error } = await c.from('wall_posts').delete().in('id', ids); if (error) toast('Sorry — the votes could not be cleared.'); else toast('Votes cleared.'); }
+    load();
+  }
 
   /* ───────── events ───────── */
   document.addEventListener('input', e => { const k = e.target.dataset?.wallDraft; if (!k) return; drafts[k] = e.target.value;
@@ -322,6 +373,8 @@ window.createDEC15Wall = function ({ getCloud, lessonId, esc, toast, icon, signI
     if (!t) { if ((picker && !e.target.closest('.wall-picker')) || menuFor) { picker = null; menuFor = null; paint(); } return; }
     const d = t.dataset;
     if (menuFor && !d.wallMenu && !t.closest('.wall-menu')) { menuFor = null; paint(); }
+    if (d.vt) { castVote(d.vt, Number(d.vtOpt)); return; }
+    if (d.vtClear) { clearVotes(d.vtClear); return; }
     if (d.wallToggle) { toggleWall(d.wallToggle); return; }
     if (d.wallWho) { openWho(d.wallWho); return; }
     if (d.wallMore) { expanded.add(d.wallMore); paint(); return; }
@@ -365,5 +418,5 @@ window.createDEC15Wall = function ({ getCloud, lessonId, esc, toast, icon, signI
   }
   setInterval(() => document.querySelectorAll('.wall-time').length && status === 'ready' && !menuFor && !picker && paint(), 60000); // keep "5 min ago" fresh
 
-  return { sectionHTML, paint, connect, disconnect, load, get enabled() { return enabled(); } };
+  return { sectionHTML, voteHTML, paint, connect, disconnect, load, get enabled() { return enabled(); } };
 };
